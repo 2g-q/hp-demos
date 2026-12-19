@@ -122,3 +122,94 @@ body.minato-main .catalog-heading p:last-child{font-size:14px;margin-top:10px}
 body.minato-main .catalog-heading a{color:#2454aa;text-decoration:underline;text-underline-offset:3px}
 body.minato-main.buyer-web .intro{padding-top:18px!important;min-height:0}
 @media(max-width:760px){body.minato-main .catalog-heading{padding:30px 0 10px}}
+
+/* Keep the same contact controls on service and portfolio pages. */
+body.minato-main main #contact.minato-contact {
+  box-sizing:border-box;
+  width:100%;
+  max-width:none;
+  margin:0 auto;
+  padding:clamp(44px,6vw,80px) 20px;
+  background:#f2f6fc;
+  border-top:1px solid #dce3ec;
+  text-align:center;
+  color:#17212d;
+  font:400 16px/1.85 system-ui,-apple-system,"Hiragino Sans",Meiryo,sans-serif;
+  letter-spacing:normal;
+  scroll-margin-top:58px;
+}
+body.minato-main #contact.minato-contact h2 {
+  font:600 clamp(22px,2.5vw,30px)/1.55 system-ui,-apple-system,"Hiragino Sans",Meiryo,sans-serif;
+  color:#17212d;
+  letter-spacing:normal;
+  text-wrap:balance;
+  margin:0 auto;
+}
+body.minato-main #contact.minato-contact p {
+  max-width:38em;
+  margin:16px auto 26px;
+  font:inherit;
+  color:#475569;
+  text-wrap:pretty;
+}
+body.minato-main #contact .minato-actions {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+body.minato-main #contact .minato-actions a {
+  display:inline-flex;
+  box-sizing:border-box;
+  align-items:center;
+  justify-content:center;
+  min-height:50px;
+  width:min(100%,216px);
+  background:#172d4b;
+  color:white;
+  border:1px solid #172d4b;
+  border-radius:9px;
+  font:inherit;
+  font-weight:600;
+  text-decoration:none;
+}
+body.minato-main #contact .minato-actions a + a {background:white;color:#172d4b}
+body.minato-main #contact .minato-actions a:hover {background:#2454aa;color:white}
+body.minato-main #contact .minato-address {
+  display:inline-block;
+  margin-top:16px;
+  font-size:15px;
+  color:#24466e;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+body.minato-main :is(#contact,.work-tabs,.unified-header) a:focus-visible {outline:3px solid #316ace;outline-offset:3px}
+
+/* Service pages use the same introduction as the home page. */
+body.minato-main main > .hero {
+  box-sizing:border-box;
+  text-align:center;
+  padding-top:48px!important;
+  margin-top:0;
+}
+body.minato-main main > .hero h1 {
+  margin:0 auto!important;
+  font:500 clamp(28px,3.2vw,38px)/1.5 system-ui,-apple-system,"Hiragino Sans",Meiryo,sans-serif!important;
+  text-wrap:balance;
+  letter-spacing:normal;
+  color:#17212d;
+}
+body.minato-main main > .hero h1 + .lead {
+  max-width:680px;
+  margin:24px auto 0;
+  text-align:center;
+  font:400 16px/1.85 system-ui,-apple-system,"Hiragino Sans",Meiryo,sans-serif;
+  color:#475569;
+}
+body.minato-main main > .hero .hero-cta {justify-content:center;gap:12px;margin-top:32px}
+body.minato-main main > .hero .hero-cta a {border-radius:14px;min-height:48px;font-size:15px}
+body.minato-main.portfolio main > .hero {padding-bottom:36px}
+@media(max-width:600px) {
+  body.minato-main main > .hero .hero-cta a {box-sizing:border-box;width:100%}
+}
