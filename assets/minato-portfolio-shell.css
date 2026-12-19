@@ -115,14 +115,6 @@ body.minato-main .hero .lead,body.minato-main .intro-lead{text-wrap:pretty}
  html body.minato-frame>.work-tabs{gap:20px;font-size:13px}
  html body.minato-frame>.footer .footer-brand{font-size:13px}
 }
-body.minato-main .catalog-heading{box-sizing:border-box;text-align:center;margin:0 auto;width:calc(100% - 40px);max-width:768px;padding:44px 0 20px;color:#17212d}
-body.minato-main .catalog-heading h1{font:500 clamp(26px,3.2vw,38px)/1.5 system-ui,-apple-system,"Hiragino Sans",Meiryo,sans-serif!important;letter-spacing:normal;margin:0!important;padding:0;color:#17212d}
-body.minato-main .catalog-heading p{margin:16px 0 0;font:400 16px/1.85 system-ui,-apple-system,"Hiragino Sans",Meiryo,sans-serif;letter-spacing:normal;color:#475569;text-wrap:pretty}
-body.minato-main .catalog-heading p:last-child{font-size:14px;margin-top:10px}
-body.minato-main .catalog-heading a{color:#2454aa;text-decoration:underline;text-underline-offset:3px}
-body.minato-main.buyer-web .intro{padding-top:18px!important;min-height:0}
-@media(max-width:760px){body.minato-main .catalog-heading{padding:30px 0 10px}}
-
 /* Keep the same contact controls on service and portfolio pages. */
 body.minato-main main #contact.minato-contact {
   box-sizing:border-box;
@@ -130,7 +122,7 @@ body.minato-main main #contact.minato-contact {
   max-width:none;
   margin:0 auto;
   padding:clamp(44px,6vw,80px) 20px;
-  background:#f2f6fc;
+  background:linear-gradient(180deg,transparent,#f2f6fcc9);
   border-top:1px solid #dce3ec;
   text-align:center;
   color:#17212d;
@@ -166,10 +158,10 @@ body.minato-main #contact .minato-actions a {
   justify-content:center;
   min-height:50px;
   width:min(100%,216px);
-  background:#172d4b;
+  background:#17212d;
   color:white;
-  border:1px solid #172d4b;
-  border-radius:9px;
+  border:1px solid #17212d;
+  border-radius:14px;
   font:inherit;
   font-weight:600;
   text-decoration:none;
@@ -190,7 +182,7 @@ body.minato-main :is(#contact,.work-tabs,.unified-header) a:focus-visible {outli
 body.minato-main main > .hero {
   box-sizing:border-box;
   text-align:center;
-  padding-top:48px!important;
+  padding:var(--section-gap) 0 16px!important;
   margin-top:0;
 }
 body.minato-main main > .hero h1 {
@@ -202,14 +194,160 @@ body.minato-main main > .hero h1 {
 }
 body.minato-main main > .hero h1 + .lead {
   max-width:680px;
-  margin:24px auto 0;
+  margin:18px auto 0;
   text-align:center;
   font:400 16px/1.85 system-ui,-apple-system,"Hiragino Sans",Meiryo,sans-serif;
   color:#475569;
 }
 body.minato-main main > .hero .hero-cta {justify-content:center;gap:12px;margin-top:32px}
 body.minato-main main > .hero .hero-cta a {border-radius:14px;min-height:48px;font-size:15px}
-body.minato-main.portfolio main > .hero {padding-bottom:36px}
 @media(max-width:600px) {
   body.minato-main main > .hero .hero-cta a {box-sizing:border-box;width:100%}
+}
+
+/* Main site only. Individual examples and their demo frames keep their own theme. */
+html:has(body.minato-main){scroll-padding-top:0}
+body.minato-main{
+  --section-gap:48px;
+  --card-radius:22px;
+  --card-shadow:0 4px 20px #243a6010;
+  --body-font:system-ui,-apple-system,"Hiragino Sans",Meiryo,sans-serif;
+  font-family:var(--body-font);
+  line-break:strict;
+  -webkit-text-size-adjust:100%;
+}
+body.minato-main :is(.sec,.hero,.portfolio-wrap,.collection,.portfolio-review,.minato-contact){
+  background-color:transparent;
+  border-block:0;
+}
+body.minato-main :is(.sec,.hero)>.container,
+body.minato-main :is(.collection,.buyer-start,#design,.portfolio-service,.portfolio-review){
+  box-sizing:border-box;width:min(1088px,100% - 40px);max-width:none;margin-inline:auto;padding-inline:0;
+}
+body.minato-main #cursor-field{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:1}
+body.minato-main .portfolio-wrap{width:100%;max-width:none;margin:0}
+body.minato-main main>.sec{margin-top:0;padding:var(--section-gap) 0!important}
+body.minato-main main>.sec[id]{scroll-margin-top:20px}
+body.minato-main main>.hero h1{max-width:980px}
+body.minato-main :is(.hero,.sec-head,.minato-contact) p{letter-spacing:normal;line-break:strict;text-wrap:pretty}
+body.minato-main :is(.hero,.minato-contact) p{word-break:auto-phrase;text-wrap:balance}
+body.minato-main :is(.sec-head,.portfolio-review,.portfolio-grid-heading,.portfolio-service) h2{
+  font:500 clamp(23px,2.6vw,28px)/1.55 var(--body-font);letter-spacing:-.02em;
+  margin:0;color:#17212d;text-wrap:pretty;
+}
+body.minato-main .sec-head{max-width:none;text-align:left}
+body.minato-main .sec-head .lead{margin-top:14px;max-width:680px}
+body.minato-main .sec-body{margin-top:28px}
+body.minato-main :is(.hero-cta,.minato-actions){display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+body.minato-main :is(.hero-cta,.portfolio-service) .btn{
+  display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
+  min-height:48px;padding:0 24px;border-radius:14px;font:500 15px/1.5 var(--body-font);
+  background:#17212d;color:white;border:1px solid transparent;text-decoration:none;
+}
+body.minato-main .hero-cta .btn-ghost{background:#ffffffa8;border-color:#d2dded;color:#17212d;box-shadow:none}
+body.minato-main :is(.hero-cta,.portfolio-service) .btn:hover{background:#2454aa;color:#fff}
+body.minato-main .catalog-note{margin:12px 0 0;color:#475569;font:400 14px/1.8 var(--body-font)}
+body.minato-main .catalog-note a,body.minato-main .case-foot a{display:inline-block;white-space:nowrap;color:#2454aa;text-decoration:underline;text-underline-offset:4px}
+body.minato-main .buyer-start{margin-top:8px}
+body.minato-main .buyer-start nav{justify-content:center;margin:0;gap:4px 24px}
+body.minato-main .buyer-start nav a{margin:0}
+body.minato-main .hero:has(.catalog-note)+.sec,body.minato-main .buyer-start+.sec{padding-top:28px!important}
+body.minato-main .collection,body.minato-main #design{padding-block:28px var(--section-gap)}
+body.minato-main :is(.works-grid,.portfolio-grid,.portfolio-review nav){
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;
+}
+body.minato-main.portfolio .portfolio-grid,body.minato-main.buyer-web .works-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.minato-main :is(.card,.work-tile,.portfolio-review nav a){
+  box-sizing:border-box;min-width:0;border-radius:var(--card-radius);background:rgba(255,255,255,.82);
+  border:1px solid #dce3ec;box-shadow:var(--card-shadow);color:#17212d;
+}
+body.minato-main :is(.card,.work-tile,.flow-item,.reason) h3{
+  font:500 20px/1.55 var(--body-font);letter-spacing:-.01em;color:#17212d;text-wrap:pretty;overflow-wrap:anywhere;
+}
+body.minato-main :is(.work-card,.work-tile){
+  display:flex;flex-direction:column;overflow:hidden;padding:0;text-decoration:none;
+}
+body.minato-main .work-img{width:100%;aspect-ratio:8/5;overflow:hidden;border-radius:0;background:#f1f5fa}
+body.minato-main .work-img img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+body.minato-main :is(.work-body,.work-description){padding:22px}
+body.minato-main .work-body{display:flex;flex:1;flex-direction:column}
+body.minato-main .work-body .work-meta,body.minato-main .work-description .work-kind{font:400 13px/1.6 var(--body-font);letter-spacing:normal;color:#526174;margin:0 0 8px}
+body.minato-main .work-body .desc,body.minato-main .work-description p{
+  margin:10px 0 16px;font:400 16px/1.85 var(--body-font);letter-spacing:normal;color:#374151;text-wrap:pretty;
+}
+body.minato-main .work-description p{margin:0}
+body.minato-main .work-body .card-link{
+  display:flex;align-items:center;min-height:28px;margin-top:auto;padding-top:0;
+  font:500 14px/1.7 var(--body-font);color:#2454aa!important;
+}
+body.minato-main .work-body .card-link::after{content:"↗";margin-left:.5em}
+body.minato-main .work-card:hover .work-img img{transform:none}
+body.minato-main .portfolio-review{padding-block:var(--section-gap);border-top:1px solid #dce3ec}
+body.minato-main :is(.portfolio-review,.portfolio-service) p{max-width:680px;margin:14px 0;color:#475569;font:400 16px/1.85 var(--body-font)}
+body.minato-main .portfolio-review>a{display:inline-flex;align-items:center;min-height:44px;color:#2454aa;text-underline-offset:4px}
+body.minato-main .portfolio-review nav{margin-top:24px;gap:16px}
+body.minato-main .portfolio-review nav a{padding:20px;text-decoration:none;font-weight:500;line-height:1.6}
+body.minato-main .portfolio-review nav small{display:block;font-size:14px;margin-top:6px;color:#475569;font-weight:400}
+body.minato-main .portfolio-grid-heading{padding-top:0;border:0}
+body.minato-main .portfolio-grid .work-img img[src^="pf/tile-"],body.minato-main .portfolio-grid .work-img img[src^="concept-assets/"]{object-fit:cover}
+body.minato-main .work-description{grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
+body.minato-main .work-description .work-kind{margin:0}
+body.minato-main .work-description h3{margin:0}
+body.minato-main .work-description .work-arrow{color:#2454aa}
+body.minato-main .grid3:has(.plan){grid-template-columns:repeat(3,minmax(0,1fr))}
+body.minato-main .plan .price-num{font-size:clamp(32px,3.4vw,46px);white-space:nowrap}
+body.minato-main .hero .lead .sentence{display:block}
+body.minato-main .phrase{display:inline-block;max-width:100%}
+body.minato-main .hero:has(#office) .lead .sentence .phrase{display:inline}
+@media(max-width:767px){
+ body.minato-main .hero:has(#office) .lead .sentence .phrase{display:inline-block}
+}
+body.minato-main .sec-head .lead{text-wrap:pretty;word-break:auto-phrase}
+body.minato-main .sec-head h2{text-wrap:balance}
+body.minato-main .sec-head h2 .nw{white-space:normal}
+body.minato-main .sec .hero-cta{margin-top:28px}
+body.minato-main .plan-details{font-variant-numeric:tabular-nums}
+@media(min-width:768px) and (max-width:1100px){
+ body.minato-main .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.minato-main .plan{padding:22px}
+}
+@media(max-width:767px){
+ body.minato-main .buyer-start nav{display:grid;grid-template-columns:repeat(2,max-content)}
+ body.minato-main .buyer-start nav a{justify-content:center}
+ body.minato-main .portfolio-grid-heading{display:block}
+ body.minato-main .work-description{display:block;position:relative}
+ body.minato-main .work-description h3{margin:10px 0}
+ body.minato-main .work-description .work-arrow{position:absolute;right:16px;top:12px;border:0}
+}
+body.minato-main .portfolio-grid-heading p,body.minato-main .sample-note{color:#526174;font:400 14px/1.8 var(--body-font)}
+body.minato-main .sample-note{margin:28px 0 0}
+body.minato-main .portfolio-service{margin-top:0;padding-block:var(--section-gap);border-top:1px solid #dce3ec}
+body.minato-main .portfolio-service p:first-child{margin-top:0}
+body.minato-main .minato-contact{border-top:1px solid #dce3ec}
+body.minato-main .footer .footer-in{box-sizing:border-box;width:100%;padding:0}
+body.minato-main .footer .footer-nav{gap:4px 20px}
+body.minato-main .footer .footer-nav a{white-space:nowrap}
+body.minato-main .footer .footer-brand{margin:0}
+body.minato-main :is(.card,.sec-head,.reason,.flow-item){opacity:1;transform:none}
+body.minato-main :is(a.card,.work-tile,.portfolio-review nav a){transition:transform .23s ease,box-shadow .23s ease,border-color .23s ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  body.minato-main :is(a.card,.work-tile,.portfolio-review nav a):hover{transform:translateY(-4px);border-color:#b7cae6;box-shadow:0 14px 32px #22396319}
+}
+@media(max-width:960px){
+  body.minato-main :is(.works-grid,.portfolio-review nav,.grid3,.grid4){grid-template-columns:repeat(2,minmax(0,1fr))}
+
+}
+@media(max-width:767px){
+  body.minato-main .grid3:has(.plan){grid-template-columns:1fr}
+  body.minato-main{--section-gap:32px;--card-radius:18px}
+  body.minato-main :is(.works-grid,.portfolio-grid,.portfolio-review nav,.grid3,.grid4,.grid2),body.minato-main.portfolio .portfolio-grid,body.minato-main.buyer-web .works-grid{grid-template-columns:1fr;gap:20px}
+  body.minato-main :is(.hero-cta,.portfolio-service) .btn{width:100%}
+  body.minato-main .sec-body{margin-top:22px}
+  body.minato-main .buyer-start nav{gap:0 20px}
+  body.minato-main .buyer-start nav a{font-size:13px}
+  body.minato-main .work-body,body.minato-main .work-description{padding:20px}
+  body.minato-main main>.hero h1+.lead{margin-top:16px}
+  body.minato-main .hero:has(.catalog-note)+.sec,body.minato-main .buyer-start+.sec{padding-top:18px!important}
+  body.minato-main .collection{padding-top:18px}
+  body.minato-main .footer .footer-nav{gap:2px 18px}
 }
