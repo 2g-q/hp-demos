@@ -8,18 +8,22 @@ button{cursor:pointer}
 .skip-link:focus{top:10px}
 .finder,.filter-list,.search-label,.results-line,.work-features{display:flex;align-items:center}
 .finder,.results-line{justify-content:space-between;gap:12px;flex-wrap:wrap}
-.filter-list{gap:6px;flex-wrap:wrap}
-.filter-list button,.search-label,#reset-search{
-  background:#ffffffa8;border:1px solid #ccd8e9;border-radius:14px;
-  color:#334155;min-height:44px;padding:0 16px;font-size:14px;
+.finder{gap:0}
+.filter-list{gap:clamp(14px,2.5vw,32px)}
+.filter-list button,#toggle-search,#reset-search{
+  appearance:none;border:0;border-radius:0;background:none;
+  color:#475569;min-height:44px;padding:0;font-size:14px;
 }
-.filter-list button.active{background:#17212d;border-color:#17212d;color:#fff}
-.filter-list button:not(.active):hover,#reset-search:hover{background:white;border-color:#8096b9}
-.search-label{gap:10px;width:270px}
+.filter-list button.active{color:#17212d;text-decoration:underline;text-underline-offset:7px}
+.filter-list button:hover,#toggle-search:hover,#reset-search{color:#2454aa}
+#toggle-search{display:grid;place-items:center;width:44px}
+#toggle-search[aria-expanded="true"] svg{display:none}
+#toggle-search[aria-expanded="true"]::before{content:"×";font:300 26px/1 system-ui}
+.search-label{width:100%;border-bottom:1px solid #8295ab;margin-top:6px}
 .search-label input{border:0;background:none;font-size:16px;min-width:0;width:100%;color:#17212d;padding:8px 0}
 .search-label:focus-within,button:focus-visible{outline:2px solid #2454aa;outline-offset:3px}
 .search-label input:focus{outline:none}
-.results-line{font-size:14px;line-height:1.6;color:#475569;margin:24px 0 16px}
+.results-line{font-size:14px;line-height:1.6;color:#475569;margin:12px 0 20px}
 .work-title{display:block;margin-top:4px;color:#475569;font-size:15px;line-height:1.6}
 .work-features{flex-wrap:wrap;gap:4px 12px;font-size:13px;line-height:1.7;color:#475569;margin:0 0 16px}
 .work-features span+span{padding-left:12px;border-left:1px solid #d1dae6}
@@ -27,10 +31,10 @@ button{cursor:pointer}
 #empty-state h3{font-size:20px;font-weight:500}
 #empty-state p{line-height:1.7;font-size:15px;color:#475569;margin:14px 0}
 .collection noscript a{display:block;line-height:1.7;padding-block:12px;color:#2454aa}
-@media(max-width:860px){.search-label{width:100%}}
-@media(max-width:600px){
-  .filter-list{gap:4px;width:100%;justify-content:space-between}
-  .filter-list button{padding-inline:6px;font-size:13px;flex:1 0 auto}
-  .results-line{font-size:13px;margin:18px 0 12px}
+@media(max-width:620px){
+  .filter-list{gap:0;justify-content:space-between;flex:1}
+  .filter-list button,.results-line{font-size:13px}
+  #toggle-search{margin-right:-8px}
+  .results-line{margin:12px 0 16px}
 }
-@media(max-width:365px){.filter-list button{font-size:12px;padding-inline:3px}}
+@media(max-width:365px){.filter-list button{font-size:12px}}

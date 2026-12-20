@@ -24,14 +24,14 @@
   const grid = document.querySelector('#all-works');
   if (!grid) return;
   const normalize = value => value.normalize('NFKC').toLocaleLowerCase('ja').trim();
-  const cards = works.map(([href, image, name, title, type, purpose, tags, keywords, description, feature1, feature2]) => {
+  const cards = works.map(([href, image, name, title, type, purpose, tags, keywords, description, feature1, feature2], cardsIndex) => {
     const article = document.createElement('a');
     article.className = 'work card work-card';
     article.href = href;
     article.target = '_blank';
     article.rel = 'noopener';
     article.innerHTML = `
-      <div class="work-img"><img src="${image}?v=thumbnails-r4-20261024" alt="${name} ${title}の画面" width="1600" height="1000" loading="lazy"></div>
+      <div class="work-img"><img src="${image}?v=thumbnails-r4-20261024" alt="${name} ${title}の画面" width="1600" height="1000" loading="${cardsIndex === 0 ? 'eager' : 'lazy'}"></div>
       <div class="work-body">
         <p class="work-meta">${purpose}</p>
         <h3>${name}<span class="work-title">${title}</span></h3>
@@ -62,6 +62,26 @@
     });
   }
   filters.forEach(button => button.addEventListener('click', () => { category = button.dataset.filter; update(); }));
+  const toggle = document.querySelector('#toggle-search');
+  const panel = document.querySelector('#search-panel');
+  function setSearch(open) {
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? '検索を閉じてキーワードを消す' : '制作例を検索');
+    if (!open) {
+      search.value = '';
+      update();
+    }
+    (open ? search : toggle).focus();
+  }
+  toggle.addEventListener('click', () => setSearch(panel.hidden));
+  search.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !event.isComposing) {
+      event.preventDefault();
+      setSearch(false);
+    }
+  });
+  if (search.value) setSearch(true);
   search.addEventListener('input', update);
   document.querySelector('#reset-search').addEventListener('click', () => { category = 'all'; search.value = ''; update(); search.focus(); });
   update();
