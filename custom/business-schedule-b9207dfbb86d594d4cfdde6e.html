@@ -10,7 +10,7 @@
 </style>
 </head>
 <body><main>
-<header><p class="tag">ミナト AI・IT ラボ　／　業務フロー操作PoC</p><p class="eyebrow" id="business-name"></p><h1 id="hero-title"></h1><p class="lede" id="scope"></p><p class="notice" id="demo-notice">架空データのデモ</p><p class="scope-line" id="implementation-scope"></p></header>
+<header><p class="tag">ミナト AI・IT コンサルティングラボ　／　業務フロー操作PoC</p><p class="eyebrow" id="business-name"></p><h1 id="hero-title"></h1><p class="lede" id="scope"></p><p class="notice" id="demo-notice">架空データのデモ</p><p class="scope-line" id="implementation-scope"></p></header>
 <nav class="stepbar" id="workflow" aria-label="操作の流れ"><span><b>1</b>完成イメージを見る</span><span><b>2</b>条件を変える</span><span><b>3</b>影響・確認点を見る</span><span><b>4</b>帳票を確認する</span></nav>
 <section class="surface"><div class="surface-head"><div><p class="eyebrow">業務の完成イメージ</p><h2 id="main-result-title"></h2><p class="muted" id="main-result-desc"></p></div><div class="actions"><button id="report-open" class="secondary" type="button">帳票プレビュー</button><button id="reset" class="secondary" type="button">最初の状態へ戻す</button><button id="review-unmatched" class="primary hidden" type="button">未登録1件を確認</button></div></div>
 <section id="schedule-view"><div class="actions"><label for="absence" class="tiny">欠勤する担当</label><select id="absence"><option value="">なし</option><option>担当A</option><option>担当B</option><option value="ALL">全員</option></select><button id="try-absence" class="secondary" type="button">担当Aの欠勤を試す</button><button id="calculate" class="primary" type="button">工程表を組み直す</button></div><div id="schedule-impact" class="schedule-impact" aria-live="polite"></div><div id="calendar" class="calendar" aria-label="週間工程表"></div><div id="inactive-info" class="notice-box hidden"></div></section>
