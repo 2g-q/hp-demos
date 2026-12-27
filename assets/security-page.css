@@ -1,0 +1,294 @@
+/* The shared shell supplies the outer layout and heading styles. */
+.security-page,
+.security-page *,
+.security-page *::before,
+.security-page *::after {
+  box-sizing: border-box;
+}
+
+.security-page {
+  line-height: 1.85;
+}
+
+/* Reuse the site contact button without loading third-party chat on the check page. */
+.security-page .consult-link {
+  display: contents;
+}
+
+html body.security-page > .unified-header a.chat-trigger {
+  color: white !important;
+}
+
+@media (max-width: 760px) {
+  html body.security-page > .unified-header a.chat-trigger {
+    font-size: 12px !important;
+  }
+}
+
+.security-page :is(h1, h2, h3, p, figure) {
+  margin: 0;
+}
+
+.security-page .grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.security-page .card {
+  padding: clamp(22px, 3vw, 32px);
+}
+
+.security-page .card .body,
+.security-page .plan .desc {
+  margin: 12px 0 0;
+}
+
+.security-page .plan .price-num {
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.security-page .plan .price-cap {
+  display: block;
+}
+
+.security-page #office {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  box-sizing: border-box;
+  background: #17212d;
+  image-rendering: pixelated;
+}
+
+body.security-page #check :is(.sec-head, .check-panel) {
+  width: min(100%, 800px);
+  margin-inline: auto;
+}
+
+.security-page .check-panel {
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.security-page .check-panel[hidden],
+.security-page #choices[hidden],
+.security-page #result[hidden] {
+  display: none;
+}
+
+.security-page .checkhead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.security-page #count {
+  color: #475569;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.security-page #track {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+}
+
+.security-page #track span {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: #dce3ec;
+}
+
+.security-page #track .now {
+  background: #7799ca;
+}
+
+.security-page #track .filled {
+  background: #2454aa;
+}
+
+.security-page #prompt {
+  margin: 0;
+  outline: none;
+}
+
+.security-page #choices {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.security-page button {
+  font: inherit;
+  color: inherit;
+}
+
+.security-page #choices button {
+  min-height: 44px;
+  text-align: left;
+  padding: 8px 14px;
+  border: 1px solid #d2dded;
+  border-radius: 10px;
+  background: #f6f9ff;
+  cursor: pointer;
+}
+
+.security-page #choices button:hover,
+.security-page #choices button[aria-pressed="true"] {
+  background: #e8effc;
+  border-color: #2454aa;
+}
+
+.security-page .checkfoot {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 10px;
+}
+
+.security-page .checkfoot button {
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: #2454aa;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.security-page .checkfoot button:disabled {
+  color: #526174;
+  text-decoration: none;
+  cursor: default;
+}
+
+.security-page #result {
+  margin-top: 12px;
+  color: #374151;
+}
+
+.security-page #result ol {
+  padding-left: 1.5em;
+  margin: 12px 0;
+}
+
+.security-page #result li + li {
+  margin-top: 8px;
+}
+
+.security-page #result a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #2454aa;
+  text-underline-offset: 4px;
+}
+
+.security-page :is(button, summary, .hero-cta a, #result a):focus-visible {
+  outline: 3px solid #316ace;
+  outline-offset: 3px;
+}
+
+.security-page .monthly-report,
+.security-page .security-standalone {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid #dce3ec;
+}
+
+.security-page :is(.security-details, .security-standalone) dl > div {
+  display: grid;
+  grid-template-columns: minmax(10em, 1fr) 3fr;
+  gap: 8px 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid #dce3ec;
+}
+
+.security-page :is(.security-details, .security-standalone) dt {
+  font-weight: 600;
+}
+
+.security-page :is(.security-details, .security-standalone) dd {
+  margin: 0;
+}
+
+.security-page :is(.security-details, .security-faq) summary {
+  width: fit-content;
+  min-height: 44px;
+  padding: 8px 0;
+  color: #2454aa;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.security-page .security-faq details {
+  border-top: 1px solid #dce3ec;
+}
+
+.security-page .security-faq details p {
+  max-width: 48em;
+  margin: 0 0 16px;
+}
+
+.security-page .security-note {
+  margin-top: 16px;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.security-page .security-steps {
+  max-width: 46em;
+  padding-left: 1.75em;
+}
+
+.security-page .security-steps li {
+  padding: 0 0 16px 6px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #dce3ec;
+}
+
+.security-page .security-steps li:last-child {
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+
+.security-page .security-steps h3 {
+  margin: 0 0 6px;
+  font-size: clamp(17px, 2vw, 20px);
+  font-weight: 500;
+}
+
+.security-page .security-steps p {
+  margin: 0;
+}
+
+body.security-page main #contact .security-contact-note {
+  margin: 12px auto 0;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .security-page :is(.security-details, .security-standalone) dl > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 430px) {
+  .security-page main > .hero h1 {
+    line-break: strict;
+    overflow-wrap: anywhere;
+  }
+}
