@@ -10,6 +10,7 @@
 
   // The original anchor still leads to the contact section without JavaScript.
   var link = header.querySelector('a[href="#contact"]');
+  if (!link) return;
   var opener = document.createElement('button');
   opener.type = 'button';
   opener.className = 'chat-trigger';
@@ -32,8 +33,7 @@
   var chat = document.createElement('button');
   chat.type = 'button';
   chat.id = 'minato-chat-label';
-  chat.disabled = true;
-  chat.textContent = 'チャットを読み込み中…';
+  chat.textContent = 'チャットで相談';
   list.appendChild(chat);
   actions.querySelectorAll('a').forEach(function (source) {
     var option = source.cloneNode(true);
@@ -45,7 +45,8 @@
   contactButton.id = 'minato-chat-contact';
   contactButton.className = 'chat-trigger';
   contactButton.textContent = 'チャットで相談';
-  contactButton.hidden = true;
+  var direct = 'https://tawk.to/chat/6aaa30eee1b9133446619b3c/1k2kcu952';
+  var ready = false;
   actions.prepend(contactButton);
 
   opener.addEventListener('click', function () { dialog.showModal(); });
@@ -53,7 +54,17 @@
   dialog.addEventListener('click', function (event) {
     if (event.target === dialog) dialog.close();
   });
+  document.querySelectorAll('main a[href="#contact"].btn, .hero-cta a[href="#contact"]').forEach(function (cta) {
+    cta.addEventListener('click', function (event) {
+      event.preventDefault();
+      dialog.showModal();
+    });
+  });
   function openChat(event) {
+    if (!ready) {
+      window.open(direct, '_blank', 'noopener,noreferrer');
+      return;
+    }
     trigger = event.currentTarget === chat ? opener : contactButton;
     if (dialog.open) dialog.close();
     api.showWidget();
@@ -61,16 +72,11 @@
   }
   chat.addEventListener('click', openChat);
   contactButton.addEventListener('click', openChat);
-  function unavailable() {
-    if (chat.disabled) chat.textContent = '現在チャットは利用できません';
-  }
-  var timeout = setTimeout(unavailable, 10000);
+  // Keep the self-check and all answers isolated from the external widget.
+  if (document.body.classList.contains('security-page')) return;
   api.onLoad = function () {
-    clearTimeout(timeout);
     if (!api.isChatMaximized()) api.hideWidget();
-    chat.textContent = contactButton.textContent;
-    chat.disabled = false;
-    contactButton.hidden = false;
+    ready = true;
   };
   api.onChatMinimized = function () {
     api.hideWidget();
@@ -80,7 +86,6 @@
   var script = document.createElement('script');
   script.id = 'minato-chat-embed';
   script.async = true;
-  script.onerror = unavailable;
   script.src = 'https://embed.tawk.to/6aaa30eee1b9133446619b3c/1k2kcu952';
   script.charset = 'UTF-8';
   script.setAttribute('crossorigin', '*');
