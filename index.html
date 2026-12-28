@@ -100,12 +100,14 @@ body.minato-main #contact-options h2{font:600 18px/1.5 var(--body-font);color:in
 #contact-options .options-list :is(a,button:enabled):hover{color:white;background:#2454aa}
 #contact-options :is(button,a):focus-visible{outline:2px solid #2454aa;outline-offset:2px}
 html:has(#contact-options[open]){overflow:hidden}
+.start-links{display:flex;align-items:center;justify-content:center;gap:24px;margin:26px auto 0}.start-links .btn{margin:0}.try-work{display:inline-flex;gap:8px;align-items:center;min-height:46px;font-weight:500;font-size:15px}.try-work:hover{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:460px){.start-links{gap:16px}.start-links .btn{padding:0 16px}.start-links a{font-size:14px}.intro p span{max-width:100%;text-wrap:balance}}
 </style></head>
 <body class="buyer-home minato-frame minato-main"><header class="unified-header"><a href="./index.html"><img alt="ミナト AI・IT コンサルティングラボ" height="44" src="./assets/minato-e.svg?v=3" width="150"/></a><nav aria-label="メインナビゲーション" id="nav"><a aria-current="page" href="#services">サービス</a><a href="./cw.html">制作例</a><a href="./cases.html">支援事例</a><a href="./pricing.html">料金</a><a href="#contact">相談する</a></nav><button aria-controls="nav" aria-expanded="false" aria-label="メニュー" id="toggle" type="button"><i></i><i></i></button></header><main>
 <section class="intro" id="top">
 <h1><span>中小企業のための</span><span>社外IT担当</span></h1>
-<p><span>業務の自動化も、セキュリティ対策も。</span><span>ご相談から運用まで、同じ担当者が支えます。</span></p>
-<a class="btn" href="#contact">無料で相談する</a>
+<p><span>Excelの集計や転記の自動化から</span><span>AI導入やセキュリティ対策まで</span></p>
+<div class="start-links"><a class="btn" href="#contact">無料で相談する</a><a class="try-work" href="./cw.html">制作例を見る <span aria-hidden="true">→</span></a></div>
 <figure><canvas aria-label="複数のAIが働き、人が仕上がりを確認する様子を描いたミナトのオフィス" height="800" id="office" role="img" width="1280"></canvas>
 <figcaption><span>調査や集計にはAIを使い、</span><span>仕上がりは人の目で確かめます。</span></figcaption></figure>
 </section>
@@ -122,8 +124,8 @@ html:has(#contact-options[open]){overflow:hidden}
 </section>
 <section aria-labelledby="contact-heading" class="minato-contact" id="contact">
 <h2 id="contact-heading">ご相談は無料です。</h2>
-<p>「この作業、もう少し楽にできる？」「今のセキュリティ対策で十分？」
-気になることを一つ、お聞かせください。</p>
+<p>「月末の集計に丸一日かかる」など、困っていることを一つお聞かせください。
+今の仕組みを活かせるか、費用はどのくらいかをお伝えします。</p>
 <div class="minato-actions">
 <a href="mailto:minato.ai.lab@gmail.com">メールで相談する</a>
 <a href="https://page.line.me/091usyfe" rel="noopener" target="_blank">LINEで相談する</a>
