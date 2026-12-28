@@ -1,0 +1,183 @@
+/* Work collections. Shared page chrome, consultation and gallery scripts stay independent. */
+body.minato-main .light-gallery {
+  --gallery-width: 1100px;
+  --gallery-gutter: clamp(20px, 5vw, 64px);
+  --gallery-text: #121419;
+  --gallery-muted: #4a5362;
+  --gallery-rule: #dadddf;
+}
+
+body.minato-main .light-gallery > .work-tabs {
+  width: min(var(--gallery-width), 100% - 2 * var(--gallery-gutter));
+  margin: 0 auto 16px;
+  padding: 0 2px 9px;
+  border-bottom: 1px solid var(--gallery-rule);
+  gap: clamp(14px, 5vw, 46px);
+  flex-wrap: wrap;
+}
+
+body.minato-main .light-gallery > .work-tabs a {
+  min-height: 44px;
+  font-size: clamp(13px, 1.4vw, 16px);
+}
+
+body.minato-main .light-gallery > .work-tabs a[aria-current] {
+  color: var(--gallery-text);
+}
+
+body.minato-main .light-gallery > .work-tabs a[aria-current]::after {
+  inset: auto 0 1px;
+}
+
+body.minato-main .light-gallery > :is(#tools, #ai, #sns) > .container,
+body.minato-main .light-gallery > #examples {
+  width: min(var(--gallery-width), 100% - 2 * var(--gallery-gutter));
+  padding-inline: 0;
+  margin-inline: auto;
+}
+
+body.minato-main .light-gallery > #ai {
+  padding-block: clamp(32px, 5vw, 72px) !important;
+}
+
+body.minato-main .light-gallery > #ai .sec-head {
+  margin-bottom: 28px;
+}
+
+body.minato-main .light-gallery :is(.gallery-bar, .results-line) {
+  color: var(--gallery-muted);
+  column-gap: 16px;
+  row-gap: 4px;
+  flex-wrap: wrap;
+}
+
+body.minato-main .light-gallery .gallery-bar span {
+  max-width: none;
+}
+
+body.minato-main .light-gallery .results-line {
+  margin: 9px 0 22px;
+}
+
+body.minato-main .light-gallery .works-grid {
+  gap: clamp(36px, 5vw, 64px) clamp(20px, 3vw, 34px);
+}
+
+body.minato-main .light-gallery .works-grid .work-card:not([hidden]) {
+  display: flex;
+  align-items: stretch;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--gallery-text);
+}
+
+body.minato-main .light-gallery .work-img {
+  aspect-ratio: 8 / 5;
+  border-radius: 12px;
+  background: #edf1f7;
+  outline: 1px solid #17212d10;
+  outline-offset: -1px;
+}
+
+body.minato-main .light-gallery .work-img img {
+  object-fit: contain;
+  transition: transform .22s ease;
+}
+
+body.minato-main .light-gallery .work-card:is(:hover, :focus-visible) .work-img img {
+  transform: scale(1.025);
+}
+
+body.minato-main .light-gallery .work-body {
+  padding: 14px 0 0;
+}
+
+body.minato-main .light-gallery .work-body h3 {
+  position: relative;
+  padding-right: 30px;
+  color: var(--gallery-text);
+  font-size: clamp(16px, 1.6vw, 20px);
+  font-weight: 550;
+}
+
+/* The title and preview share one link. Keep search data in the existing script. */
+body.minato-main .light-gallery .work-body .card-link,
+body.minato-main .light-gallery .work-body .work-meta,
+body.minato-main .light-gallery .work-body .work-features {
+  display: none;
+}
+
+body.minato-main .light-gallery .work-body h3::after {
+  content: "↗" / "";
+  position: absolute;
+  top: 0;
+  right: 2px;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--gallery-muted);
+}
+
+body.minato-main .light-gallery .work-body :is(.desc, .work-title) {
+  margin: 5px 0 0;
+  color: var(--gallery-muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+body.minato-main .light-gallery > .catalog-note {
+  margin: 10px auto clamp(50px, 8vw, 96px);
+  color: var(--gallery-muted);
+}
+
+body.minato-main .light-gallery > .catalog-note a {
+  color: var(--gallery-text);
+}
+
+body.minato-main .light-gallery .finder {
+  align-items: flex-start;
+  gap: 4px 12px;
+}
+
+body.minato-main .light-gallery .filter-list {
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  column-gap: clamp(12px, 2.8vw, 32px);
+  row-gap: 0;
+}
+
+body.minato-main .light-gallery #toggle-search {
+  flex: 0 0 44px;
+  margin: 0;
+}
+
+body.minato-main .light-gallery #search-panel:not([hidden]) {
+  margin-bottom: 12px;
+}
+
+body.minato-main .light-gallery :is(.work-card, #search-panel, #empty-state)[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 650px) {
+  body.minato-main .light-gallery .works-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body.minato-main .light-gallery .work-img {
+    border-radius: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.minato-main .light-gallery .work-img img {
+    transition: none;
+  }
+
+  body.minato-main .light-gallery .work-card:is(:hover, :focus-visible) .work-img img {
+    transform: none;
+  }
+}

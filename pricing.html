@@ -27,149 +27,16 @@
 <link href="./minato-mark.svg?v=b1-graphite" rel="icon" type="image/svg+xml"/>
 <link href="./minato-mark-32.png?v=b1-graphite" rel="icon" sizes="32x32" type="image/png"/>
 <link href="./minato-mark-180.png?v=b1-graphite" rel="apple-touch-icon"/>
-<style>
-:root{--black:#0D0D0D;--white:#FFFFFF;--charcoal:#343541;--gray:#8E8EA0;--blue:#2563EB;
---ink-60:rgba(13,13,13,.6);--tint-4:rgba(13,13,13,.04);--tint-8:rgba(13,13,13,.08);--tint-12:rgba(13,13,13,.12);--hairline:rgba(13,13,13,.14);
---fs-h4:clamp(1.25rem,calc(1.25rem + .125*((100vw - 23.4375rem)/66.5625)),1.375rem);
---lh-h4:clamp(1.5rem,calc(1.5rem + .2325*((100vw - 23.4375rem)/66.5625)),1.7325rem);
---fs-h3:clamp(1.5rem,calc(1.5rem + .375*((100vw - 23.4375rem)/66.5625)),1.875rem);
---lh-h3:clamp(1.98rem,calc(1.98rem + .495*((100vw - 23.4375rem)/66.5625)),2.475rem)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--white)}
-body{position:relative;background:var(--white);color:var(--black);font-family:system-ui,-apple-system,"Helvetica Neue","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-break:strict;word-break:auto-phrase;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,li{text-wrap:pretty}
-h1,h2{text-wrap:balance}
-img{display:block;max-width:100%}
-ul,ol{list-style:none}
-[hidden]{display:none!important}
-section[id]{scroll-margin-top:80px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.container{max-width:1128px;margin-inline:auto;padding-inline:20px}
-.nw{white-space:nowrap;display:inline-block}
-h1{font-size:clamp(2rem,calc(2rem + 2*((100vw - 23.4375rem)/66.5625)),4rem);line-height:clamp(2.28rem,calc(2.28rem + 1.72*((100vw - 23.4375rem)/66.5625)),4rem);letter-spacing:-.03em;font-weight:500}
-h2{font-size:clamp(2rem,calc(2rem + 1*((100vw - 23.4375rem)/66.5625)),3rem);line-height:clamp(2.28rem,calc(2.28rem + 1.2*((100vw - 23.4375rem)/66.5625)),3.48rem);letter-spacing:clamp(-.03em,calc(-.03em + .02*((90rem - 100vw)/66.5625)),-.01em);font-weight:500}
-h3{font-size:var(--fs-h3);line-height:var(--lh-h3);letter-spacing:-.01em;font-weight:500}
-p,li{font-size:1.0625rem;line-height:1.75rem;letter-spacing:-.01em}
-.lead{font-size:1.0625rem;line-height:1.75rem;letter-spacing:-.01em}
-.caption{font-size:.875rem;line-height:1.435rem;letter-spacing:0}
-.muted-caption{color:var(--ink-60)}
-.price-num{font-size:clamp(2rem,calc(2rem + 1*((100vw - 23.4375rem)/66.5625)),3rem);line-height:clamp(2.28rem,calc(2.28rem + 1.2*((100vw - 23.4375rem)/66.5625)),3.48rem);letter-spacing:-.02em;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
-.glow-top{position:absolute;left:0;right:0;top:0;height:1100px;pointer-events:none;z-index:-1;background:linear-gradient(to bottom,rgba(37,99,235,.1) 0,rgba(37,99,235,.09) 420px,rgba(37,99,235,0) 1100px)}
-.header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.header-in{margin-inline:auto;padding-inline:32px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{color:var(--black);font-size:1rem;line-height:1.25rem;font-weight:600;text-decoration:none;padding:12px 0}
-.nav{display:flex;align-items:center;gap:28px}
-.nav a{color:var(--ink-60);font-size:.8125rem;line-height:1.23rem;font-weight:500;text-decoration:none;padding:12px 0;transition:color .2s}
-.nav a:hover{color:var(--black)}
-.nav a[aria-current="page"]{color:var(--black)}
-.nav a.nav-contact{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 16px;background:var(--black);color:var(--white);border-radius:2.5rem;transition:background-color .2s}
-.nav a.nav-contact:hover{background:rgba(13,13,13,.8);color:var(--white)}
-.menu-btn{display:none;align-items:center;justify-content:center;height:36px;padding:0 16px;background:var(--tint-8);color:var(--black);border:0;border-radius:2.5rem;font-family:inherit;font-size:.8125rem;line-height:1;font-weight:500;cursor:pointer;transition:background-color .2s}
-.menu-btn:hover{background:var(--tint-12)}
-.mnav{display:none}
-.hero{text-align:center;padding:96px 0 0}
-.hero .lead{max-width:680px;margin:24px auto 0}
-.hero-cta{margin-top:32px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 20px;border-radius:2.5rem;font-size:.875rem;line-height:1;font-weight:500;text-decoration:none;transition:background-color .2s,color .2s}
-.btn-primary{background:var(--black);color:var(--white)}
-.btn-primary:hover{background:rgba(13,13,13,.8)}
-.btn-ghost{background:var(--tint-8);color:var(--black)}
-.btn-ghost:hover{background:var(--tint-12)}
-.sec{margin-top:120px}
-.sec-head{text-align:center;max-width:760px;margin-inline:auto}
-.sec-head .lead{margin-top:24px}
-.sec-body{margin-top:64px}
-.card{background:var(--tint-4);border-radius:8px;padding:32px}
-.card h3{font-size:var(--fs-h4);line-height:var(--lh-h4)}
-.card .body{margin-top:18px}
-.card-link{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:var(--black);font-size:.875rem;line-height:1.25rem;font-weight:500;text-decoration:none;transition:color .2s}
-.card-link::after{content:"→";margin-left:.4em}
-.card-link:hover{color:var(--ink-60)}
-a.card{display:block;color:inherit;text-decoration:none;transition:background-color .2s}
-a.card:hover{background:var(--tint-12)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.num{color:var(--ink-60);font-size:.875rem;line-height:1.435rem;font-weight:500;font-variant-numeric:tabular-nums}
-.contact{position:relative;text-align:center;margin-top:120px;padding:140px 0 160px;overflow:hidden}
-.contact::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(37,99,235,.12),rgba(37,99,235,0) 85%)}
-.contact .lead{max-width:620px;margin:24px auto 0}
-.contact-cta{margin-top:32px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.contact-sub{margin:32px auto 0;max-width:620px;color:var(--ink-60)}
-.contact-sub a{color:var(--black)}
-.footer{padding:40px 0 48px}
-.footer-in{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.footer-brand{font-size:1rem;line-height:1.25rem;font-weight:600}
-.footer-nav{display:flex;gap:24px}
-.footer-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-60);font-size:.875rem;line-height:1.25rem;font-weight:500;text-decoration:none;transition:color .2s}
-.footer-nav a:hover{color:var(--black)}
-@media (max-width:1023px){
-.grid3{grid-template-columns:repeat(2,1fr)}
-.header-in{padding-inline:24px}
-}
-@media (max-width:767px){
-.header-in{padding-inline:20px;height:54px}
-.card{padding:24px}
-.grid2,.grid3{grid-template-columns:1fr;gap:24px}
-.sec{margin-top:80px}
-.hero{padding:72px 0 0}
-.contact{margin-top:80px;padding:96px 0 112px}
-.nav{gap:12px}
-.nav a{display:none}
-.nav a.nav-contact{display:inline-flex}
-.menu-btn{display:inline-flex}
-.mnav:not([hidden]){display:block;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.mnav a{display:block;padding:14px 20px;border-top:1px solid var(--hairline);color:var(--black);font-size:1rem;line-height:1.25rem;font-weight:500;text-decoration:none}
-}
-@media (prefers-reduced-motion:reduce){
-html{scroll-behavior:auto}
-*{transition:none!important;animation:none!important}
-}
-.plan{position:relative;display:flex;flex-direction:column}
-.plan-name{font-size:.875rem;line-height:1.25rem;font-weight:500}
-.plan .price-num{margin-top:14px}
-.price-cap{display:block;margin-top:6px}
-.plan .desc{margin-top:18px;margin-bottom:18px}
-.plan-details{margin-top:auto;padding-top:14px;border-top:1px solid var(--hairline)}
-.plan-details div{display:flex;justify-content:space-between;gap:16px;padding:4px 0}
-.plan-details dt{font-weight:500;color:var(--black)}
-.plan-details dd{margin:0;text-align:right}
-.scale-row{margin-top:24px;background:var(--tint-4);border-radius:8px;padding:32px;display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.scale-row h3{font-size:var(--fs-h4);line-height:var(--lh-h4)}
-.scale-row p{max-width:620px}
-.single-price{font-size:var(--fs-h3);line-height:var(--lh-h3);font-weight:500;text-align:center}
-.single-link{display:flex;justify-content:center}
-.choose h3{font-size:var(--fs-h4);line-height:var(--lh-h4)}
-.choose p{margin-top:18px}
-@media (max-width:767px){
-.scale-row{padding:24px}
-}
-.time-note{margin-top:20px;text-align:center}
-</style>
-<link href="./minato-shell.css?v=12" rel="stylesheet"/>
-<link href="./assets/buyer-simple.css" rel="stylesheet"/><link href="./assets/home-light.css" rel="stylesheet"/><link href="./assets/minato-portfolio-shell.css?v=choose-1220" rel="stylesheet"/>
-<link href="./assets/services.css" rel="stylesheet"/>
-</head>
-<body class="buyer-home minato-frame minato-main"><header class="unified-header"><a href="./index.html"><img alt="ミナト AI・IT コンサルティングラボ" height="44" src="./assets/minato-e.svg?v=3" width="150"/></a><nav aria-label="メインナビゲーション"><a href="./index.html#services">サービス</a><a href="./cw.html">制作例</a><a href="./cases.html">支援事例</a><a aria-current="page" href="./pricing.html">料金</a><a href="#contact">相談する</a></nav></header>
-<div aria-hidden="true" class="glow-top"></div>
+
+
+
+
+<link href="./assets/light-base.css" rel="stylesheet"/><link href="./assets/light-interior.css" rel="stylesheet"/></head>
+<body class="buyer-home minato-frame minato-main"><header class="unified-header"><a href="./index.html"><img alt="ミナト AI・IT コンサルティングラボ" height="44" src="./assets/minato-e.svg?v=3" width="150"/></a><nav aria-label="メインナビゲーション" id="nav"><a href="./index.html#services">サービス</a><a href="./cw.html">制作例</a><a href="./cases.html">支援事例</a><a aria-current="page" href="./pricing.html">料金</a><a href="#contact">相談する</a></nav><button aria-controls="nav" aria-expanded="false" aria-label="メニュー" id="toggle" type="button"><i></i><i></i></button></header>
+
 <main>
-<section class="hero" id="top"><div class="container"><h1><span class="phrase">料金のご案内</span></h1><p class="lead"><span class="sentence"><span class="phrase">一度の修正や点検から、</span><span class="phrase">毎月のご相談まで。</span></span><span class="sentence"><span class="phrase">業務改善とセキュリティ顧問は</span><span class="phrase">それぞれ月額3万円からです。</span><span class="phrase">料金はすべて税別です。</span></span></p><div class="hero-cta"><a class="btn btn-ghost" href="#plans">業務の見直しと自動化</a><a class="btn btn-ghost" href="#security-plans">セキュリティ顧問</a><a class="btn btn-ghost" href="#single">単発の料金</a></div></div></section>
-<section class="sec" id="choose">
-<div class="container">
-<div class="sec-head">
-<h2>月額と単発の料金例</h2>
-</div>
-<div class="grid2 sec-body">
-<div class="choose">
-<h3>月額で頼む場合</h3>
-<p>集計表の修正や社内のIT相談は、月5時間ほどなら月額3万円です。業務用メールの月1回の点検も頼むと、顧問料の月額3万円を合わせて、月額6万円です。</p>
-</div>
-<div class="choose">
-<h3>単発で頼む場合</h3>
-<p>業務用メールを一度だけ点検し、その後の対策を社内で進める場合は3万円です。毎月の費用はかかりません。集計表の修正は、内容を伺ってお見積もりします。</p>
-</div>
-</div><div class="hero-cta"><a class="btn btn-ghost" href="./tools.html#estimate">自動化の費用対効果を試算する</a><a class="btn btn-ghost" href="./security.html#report">顧問の月報例を見る</a></div>
-</div>
-</section><section class="sec" id="plans">
+<section class="intro inner-title" id="top"><h1>料金のご案内</h1><p><span>業務改善もセキュリティ顧問も、月額3万円から。</span><span>単発のご依頼も承ります。表示はすべて税別です。</span></p></section><nav aria-label="ご依頼の種類" class="ad-nav"><a class="" href="#plans">業務の見直しと自動化</a><a class="" href="#security-plans">セキュリティ顧問</a><a class="" href="#single">単発の料金</a></nav>
+<section class="sec" id="plans">
 <div class="container">
 <div class="sec-head">
 <h2>業務の見直しと自動化</h2>
@@ -225,9 +92,24 @@ html{scroll-behavior:auto}
 <div class="single-link"><a class="card-link" href="./tools.html">業務ツールの制作例を見る</a></div>
 </div>
 </div>
-</section>
+</section><details class="extra"><summary><h2>月額と単発の料金例</h2></summary><section class="sec" id="choose">
+<div class="container">
+<div class="sec-head">
 
-<section aria-label="ご相談と関連サンプル" class="portfolio-review"><h2><span class="catalog-phrase">見積もりの前に、</span><span class="catalog-phrase">費用に含む作業を確認します</span></h2><p>作るものと、運用で引き受けることを分けて確認します。既存ツールの利用料や外部サービスの費用が必要な場合は、制作・支援費と区別してご案内します。</p><p><strong>相談時にあると役立つ情報</strong><br/>ご希望の成果物、既存環境、作業量、確認や修正に関わる人数。</p><a href="./ai-improvement.html" rel="noopener" target="_blank">業務整理・改善報告の例を見る ↗</a></section>
+</div>
+<div class="grid2 sec-body">
+<div class="choose">
+<h3>月額で頼む場合</h3>
+<p>集計表の修正や社内のIT相談は、月5時間ほどなら月額3万円です。業務用メールの月1回の点検も頼むと、顧問料の月額3万円を合わせて、月額6万円です。</p>
+</div>
+<div class="choose">
+<h3>単発で頼む場合</h3>
+<p>業務用メールを一度だけ点検し、その後の対策を社内で進める場合は3万円です。毎月の費用はかかりません。集計表の修正は、内容を伺ってお見積もりします。</p>
+</div>
+</div><div class="hero-cta"><a class="sub-link" href="./tools.html#estimate">自動化の費用対効果を試算する</a><a class="sub-link" href="./security.html#report">顧問の月報例を見る</a></div>
+</div>
+</section></details>
+<details class="extra"><summary><h2><span class="catalog-phrase">見積もりの前に、</span><span class="catalog-phrase">費用に含む作業を確認します</span></h2></summary><section aria-label="ご相談と関連サンプル" class="portfolio-review"><p>作るものと、運用で引き受けることを分けて確認します。既存ツールの利用料や外部サービスの費用が必要な場合は、制作・支援費と区別してご案内します。</p><p><strong>相談時にあると役立つ情報</strong><br/>ご希望の成果物、既存環境、作業量、確認や修正に関わる人数。</p><a href="./ai-improvement.html" rel="noopener" target="_blank">業務整理・改善報告の例を見る ↗</a></section></details>
 <section aria-labelledby="contact-heading" class="minato-contact" id="contact">
 <h2 id="contact-heading"><span class="phrase">月額か単発か、</span><span class="phrase">迷っている方へ</span></h2>
 <p>どのプランにするかは、まだ決めなくて大丈夫です。お困りのことを伺い、単発で済むか、月額で頼むとどこまで任せられるかをお伝えします。ご相談は無料です。</p>
@@ -238,19 +120,13 @@ html{scroll-behavior:auto}
 <a class="minato-address" href="mailto:minato.ai.lab@gmail.com?subject=%E6%96%99%E9%87%91%E3%83%97%E3%83%A9%E3%83%B3%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">minato.ai.lab@gmail.com</a>
 </section>
 </main>
-<script>
-(function(){
-var b=document.querySelector(".menu-btn"),m=document.getElementById("mnav");
-if(!b||!m)return;
-b.addEventListener("click",function(){
-if(m.hasAttribute("hidden")){m.removeAttribute("hidden");b.setAttribute("aria-expanded","true");}
-else{m.setAttribute("hidden","");b.setAttribute("aria-expanded","false");}
-});
-})();
-</script>
-<script src="./minato-shell.js?v=8"></script>
-<script src="./minato-cursor.js?v=6"></script>
-<footer class="footer"><div class="container footer-in"><a class="footer-brand" href="./index.html">ミナト AI・IT コンサルティングラボ</a><nav aria-label="フッターナビゲーション" class="footer-nav"><a href="./index.html#services">サービス</a><a href="./cases.html">支援事例</a><a href="./cw.html">業務改善</a><a href="./cw.html#ai">AI導入</a><a href="./cw-web.html">LP・HP</a><a href="./cw-social.html">LINE・SNS</a><a href="./security.html">セキュリティ顧問</a><a href="./pricing.html">料金</a></nav></div></footer>
+
+
+
+<footer class="wrap">
+<div><b>ミナト AI・IT コンサルティングラボ</b></div>
+<nav aria-label="関連ページ"><a href="./cw.html#tools">業務ツール</a><a href="./ai-introduction.html">AI導入</a><a href="./cw.html#ai">AI活用例</a><a href="./cw-web.html">Web制作</a><a href="./cw-social.html">LINE・SNS</a><a href="./pricing.html#single">単発の料金</a></nav>
+<nav aria-label="サービスと事業者情報" style="margin-top:12px"><a href="./tools.html">業務改善</a><a href="./security.html">セキュリティ顧問</a><a href="./designs.html">LP・HP制作</a><a href="./sns-support.html">SNS運用支援</a><a href="./privacy-policy.html">プライバシーポリシー</a></nav></footer>
 <script defer="" src="./minato-chat.js?v=contact-1228"></script>
-</body>
+<script src="./assets/light-nav.js"></script></body>
 </html>

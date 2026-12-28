@@ -47,6 +47,8 @@ function resize(){
 f.addEventListener('load',()=>{
   if(ro)ro.disconnect();if(dialogObserver)dialogObserver.disconnect();
   const d=f.contentDocument;
+  // A file preview may have an opaque origin. The iframe can still scroll natively.
+  if(!d)return;
   const catalogue=new URL('./cw-web.html',location.href);
   d.querySelectorAll('a[href]').forEach(link=>{
     const url=new URL(link.href,d.baseURI);

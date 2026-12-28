@@ -27,188 +27,48 @@
 <link href="./minato-mark.svg?v=b1-graphite" rel="icon" type="image/svg+xml"/>
 <link href="./minato-mark-32.png?v=b1-graphite" rel="icon" sizes="32x32" type="image/png"/>
 <link href="./minato-mark-180.png?v=b1-graphite" rel="apple-touch-icon"/>
-<style>
-:root{--black:#0D0D0D;--white:#FFFFFF;--charcoal:#343541;--gray:#8E8EA0;--blue:#2563EB;
---ink-60:rgba(13,13,13,.6);--tint-4:rgba(13,13,13,.04);--tint-8:rgba(13,13,13,.08);--tint-12:rgba(13,13,13,.12);--hairline:rgba(13,13,13,.14);
---fs-h4:clamp(1.25rem,calc(1.25rem + .125*((100vw - 23.4375rem)/66.5625)),1.375rem);
---lh-h4:clamp(1.5rem,calc(1.5rem + .2325*((100vw - 23.4375rem)/66.5625)),1.7325rem);
---fs-h3:clamp(1.5rem,calc(1.5rem + .375*((100vw - 23.4375rem)/66.5625)),1.875rem);
---lh-h3:clamp(1.98rem,calc(1.98rem + .495*((100vw - 23.4375rem)/66.5625)),2.475rem)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--white)}
-body{position:relative;background:var(--white);color:var(--black);font-family:system-ui,-apple-system,"Helvetica Neue","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-break:strict;word-break:auto-phrase;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,li{text-wrap:pretty}
-h1,h2{text-wrap:balance}
-img{display:block;max-width:100%}
-ul,ol{list-style:none}
-[hidden]{display:none!important}
-section[id]{scroll-margin-top:80px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.container{max-width:1128px;margin-inline:auto;padding-inline:20px}
-.nw{white-space:nowrap;display:inline-block}
-h1{font-size:clamp(2rem,calc(2rem + 2*((100vw - 23.4375rem)/66.5625)),4rem);line-height:clamp(2.28rem,calc(2.28rem + 1.72*((100vw - 23.4375rem)/66.5625)),4rem);letter-spacing:-.03em;font-weight:500}
-h2{font-size:clamp(2rem,calc(2rem + 1*((100vw - 23.4375rem)/66.5625)),3rem);line-height:clamp(2.28rem,calc(2.28rem + 1.2*((100vw - 23.4375rem)/66.5625)),3.48rem);letter-spacing:clamp(-.03em,calc(-.03em + .02*((90rem - 100vw)/66.5625)),-.01em);font-weight:500}
-h3{font-size:var(--fs-h3);line-height:var(--lh-h3);letter-spacing:-.01em;font-weight:500}
-p,li{font-size:1.0625rem;line-height:1.75rem;letter-spacing:-.01em}
-.lead{font-size:1.0625rem;line-height:1.75rem;letter-spacing:-.01em}
-.caption{font-size:.875rem;line-height:1.435rem;letter-spacing:0}
-.muted-caption{color:var(--ink-60)}
-.glow-top{position:absolute;left:0;right:0;top:0;height:1100px;pointer-events:none;z-index:-1;background:linear-gradient(to bottom,rgba(37,99,235,.1) 0,rgba(37,99,235,.09) 420px,rgba(37,99,235,0) 1100px)}
-.header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.header-in{margin-inline:auto;padding-inline:32px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{color:var(--black);font-size:1rem;line-height:1.25rem;font-weight:600;text-decoration:none;padding:12px 0}
-.nav{display:flex;align-items:center;gap:28px}
-.nav a{color:var(--ink-60);font-size:.8125rem;line-height:1.23rem;font-weight:500;text-decoration:none;padding:12px 0;transition:color .2s}
-.nav a:hover{color:var(--black)}
-.nav a[aria-current="page"]{color:var(--black)}
-.nav a.nav-contact{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 16px;background:var(--black);color:var(--white);border-radius:2.5rem;transition:background-color .2s}
-.nav a.nav-contact:hover{background:rgba(13,13,13,.8);color:var(--white)}
-.menu-btn{display:none;align-items:center;justify-content:center;height:36px;padding:0 16px;background:var(--tint-8);color:var(--black);border:0;border-radius:2.5rem;font-family:inherit;font-size:.8125rem;line-height:1;font-weight:500;cursor:pointer;transition:background-color .2s}
-.menu-btn:hover{background:var(--tint-12)}
-.mnav{display:none}
-.hero{text-align:center;padding:96px 0 0}
-.hero .lead{max-width:680px;margin:24px auto 0}
-.hero-cta{margin-top:32px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 20px;border-radius:2.5rem;font-size:.875rem;line-height:1;font-weight:500;text-decoration:none;transition:background-color .2s,color .2s}
-.btn-primary{background:var(--black);color:var(--white)}
-.btn-primary:hover{background:rgba(13,13,13,.8)}
-.btn-ghost{background:var(--tint-8);color:var(--black)}
-.btn-ghost:hover{background:var(--tint-12)}
-.sec{margin-top:120px}
-.sec-head{text-align:center;max-width:760px;margin-inline:auto}
-.sec-head .lead{margin-top:24px}
-.sec-body{margin-top:64px}
-.card{background:var(--tint-4);border-radius:8px;padding:32px}
-.card h3{font-size:var(--fs-h4);line-height:var(--lh-h4)}
-.card .body{margin-top:18px}
-.card-link{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:var(--black);font-size:.875rem;line-height:1.25rem;font-weight:500;text-decoration:none;transition:color .2s}
-.card-link::after{content:"→";margin-left:.4em}
-.card-link:hover{color:var(--ink-60)}
-a.card{display:block;color:inherit;text-decoration:none;transition:background-color .2s}
-a.card:hover{background:var(--tint-12)}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.contact{position:relative;text-align:center;margin-top:120px;padding:140px 0 160px;overflow:hidden}
-.contact::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(37,99,235,.12),rgba(37,99,235,0) 85%)}
-.contact .lead{max-width:620px;margin:24px auto 0}
-.contact-cta{margin-top:32px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.contact-sub{margin:32px auto 0;max-width:620px;color:var(--ink-60)}
-.contact-sub a{color:var(--black)}
-.footer{padding:40px 0 48px}
-.footer-in{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.footer-brand{font-size:1rem;line-height:1.25rem;font-weight:600}
-.footer-nav{display:flex;gap:24px}
-.footer-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-60);font-size:.875rem;line-height:1.25rem;font-weight:500;text-decoration:none;transition:color .2s}
-.footer-nav a:hover{color:var(--black)}
-@media (max-width:1023px){
-.grid3{grid-template-columns:repeat(2,1fr)}
-.header-in{padding-inline:24px}
-}
-@media (max-width:767px){
-.header-in{padding-inline:20px;height:54px}
-.card{padding:24px}
-.grid3{grid-template-columns:1fr;gap:24px}
-.sec{margin-top:80px}
-.hero{padding:72px 0 0}
-.contact{margin-top:80px;padding:96px 0 112px}
-.nav{gap:12px}
-.nav a{display:none}
-.nav a.nav-contact{display:inline-flex}
-.menu-btn{display:inline-flex}
-.mnav:not([hidden]){display:block;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.mnav a{display:block;padding:14px 20px;border-top:1px solid var(--hairline);color:var(--black);font-size:1rem;line-height:1.25rem;font-weight:500;text-decoration:none}
-}
-@media (prefers-reduced-motion:reduce){
-html{scroll-behavior:auto}
-*{transition:none!important;animation:none!important}
-}
-.cases-grid{display:grid;grid-template-columns:1fr;gap:28px}
-.case-story{padding:36px}
-.case-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:24px;border-bottom:1px solid var(--hairline)}
-.case-tag{color:var(--ink-60)}
-.case-title{margin-top:8px}
-.case-fee{font-weight:500;white-space:nowrap}
-.case-flow{position:relative;display:grid;gap:18px;margin-top:28px}
-.case-flow::before{content:"";position:absolute;left:23px;top:48px;bottom:48px;width:1px;background:rgba(13,13,13,.14)}
-.case-flow-row{position:relative;display:grid;grid-template-columns:120px minmax(0,1fr);align-items:start;gap:24px}
-.case-person{position:relative;z-index:1;display:flex;align-items:center;gap:10px;font-size:.8125rem;line-height:1.3;font-weight:500}
-.case-avatar{display:inline-flex;flex:0 0 46px;width:46px;height:46px;align-items:center;justify-content:center;border-radius:50%;background:#fff;border:1px solid rgba(13,13,13,.12);box-shadow:0 8px 22px rgba(35,43,100,.1);font-size:.875rem}
-.case-avatar svg{width:20px;height:20px}
-.minato-avatar{background:#111;color:#fff;border-color:#111}
-.case-bubble{position:relative;padding:18px 20px;border-radius:16px;background:#fff;border:1px solid rgba(13,13,13,.08)}
-.case-bubble::before{content:"";position:absolute;left:-7px;top:18px;width:12px;height:12px;background:#fff;border-left:1px solid rgba(13,13,13,.08);border-bottom:1px solid rgba(13,13,13,.08);transform:rotate(45deg)}
-.case-bubble .step-label{display:block;margin-bottom:5px;font-size:.8125rem;line-height:1.3;font-weight:600;color:var(--ink-60);letter-spacing:.02em}
-.work-card{padding:8px;overflow:hidden;display:flex;flex-direction:column}
-.work-img{aspect-ratio:16/10;overflow:hidden;border-radius:6px}
-.work-img img{width:100%;height:100%;object-fit:cover}
-.work-body{padding:20px 16px 12px;display:flex;flex-direction:column;flex:1}
-.work-meta{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px}
-.work-body p.desc{margin-top:10px}
-.work-body .card-link{margin-top:auto;padding-top:14px}
-@media (max-width:767px){
-.case-story{padding:24px}
-.case-heading{display:block}.case-fee{margin-top:10px}
-.case-flow::before{display:none}
-.case-flow-row{grid-template-columns:1fr;gap:10px}
-.case-person{padding-left:2px}
-.case-bubble::before{left:18px;top:-7px;border-left:1px solid rgba(13,13,13,.08);border-top:1px solid rgba(13,13,13,.08);border-bottom:0}
-.work-body{padding:16px 12px 8px}
-}
-.case-foot{margin-top:28px;text-align:center;color:var(--ink-60)}
-.works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-@media (max-width:1023px){.works-grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:767px){.works-grid{grid-template-columns:1fr;gap:24px}}
-</style>
-<link href="./minato-shell.css?v=12" rel="stylesheet"/>
-<link href="./assets/buyer-simple.css" rel="stylesheet"/><link href="./assets/home-light.css" rel="stylesheet"/><link href="./assets/catalog-tabs.css" rel="stylesheet"><link href="./assets/minato-portfolio-shell.css?v=choose-1220" rel="stylesheet"/>
-</link></head>
-<body class="buyer-home buyer-catalog minato-frame minato-main"><header class="unified-header"><a href="./index.html"><img alt="ミナト AI・IT コンサルティングラボ" height="44" src="./assets/minato-e.svg?v=3" width="150"/></a><nav aria-label="メインナビゲーション"><a href="./index.html#services">サービス</a><a href="./cw.html">制作例</a><a aria-current="page" href="./cases.html">支援事例</a><a href="./pricing.html">料金</a><a href="#contact">相談する</a></nav></header>
-<div aria-hidden="true" class="glow-top"></div>
+
+
+<link href="./assets/light-base.css" rel="stylesheet"/><link href="./assets/light-interior.css" rel="stylesheet"/></head>
+<body class="buyer-home buyer-catalog minato-frame minato-main"><header class="unified-header"><a href="./index.html"><img alt="ミナト AI・IT コンサルティングラボ" height="44" src="./assets/minato-e.svg?v=3" width="150"/></a><nav aria-label="メインナビゲーション" id="nav"><a href="./index.html#services">サービス</a><a href="./cw.html">制作例</a><a aria-current="page" href="./cases.html">支援事例</a><a href="./pricing.html">料金</a><a href="#contact">相談する</a></nav><button aria-controls="nav" aria-expanded="false" aria-label="メニュー" id="toggle" type="button"><i></i><i></i></button></header>
+
 <main>
-<section class="hero" id="top">
-<div class="container">
-<h1><span class="phrase">実際のご相談と</span><span class="phrase">支援事例</span></h1>
-<p class="lead"><span class="sentence"><span class="phrase">集計表を直してほしい。</span><span class="phrase">自社で通販を始めたい。</span></span><span class="sentence"><span class="phrase">最初のご依頼から、</span><span class="phrase">現在もお任せいただいている仕事までをご紹介します。</span></span></p>
-</div>
-</section>
+<section class="intro inner-title" id="top"><h1>支援事例</h1><p><span>最初は、集計表の修正から。</span><span>今では、社員の方のIT相談もお受けしています。</span></p></section>
 <section class="sec" id="advisor">
 <div class="container">
-<div class="sec-head">
-<h2>業務の見直しと開発の事例</h2>
-<p class="lead">実際にご相談いただいた内容と、ミナトが担当した仕事をご紹介します。</p>
-</div>
+
 <div class="cases-grid sec-body">
 <article class="card case-story">
 <div class="case-heading"><div><p class="case-tag caption">建設業</p><h3 class="case-title">Excel修正と社内IT相談</h3></div></div>
 <div class="case-flow">
-<div class="case-flow-row from-client"><div class="case-person"><span aria-hidden="true" class="case-avatar"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5.5 20c.5-4 2.7-6 6.5-6s6 2 6.5 6"></path></svg></span><span>お客様</span></div><div class="case-bubble"><span class="step-label">困りごと</span><p>Officeの更新後に報告書用のExcelが動かなくなりました。原価集計も手入力とコピーで行っていました。</p></div></div>
-<div class="case-flow-row from-minato"><div class="case-person"><span aria-hidden="true" class="case-avatar minato-avatar"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5.5 20c.5-4 2.7-6 6.5-6s6 2 6.5 6"></path></svg></span><span>弊社</span></div><div class="case-bubble"><span class="step-label">提案</span><p>Excelを止めていた設定を直し、費目ごとの合計が自動で出る集計表への作り替えをご提案しました。</p></div></div>
-<div class="case-flow-row from-minato"><div class="case-person"><span aria-hidden="true" class="case-avatar minato-avatar"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5.5 20c.5-4 2.7-6 6.5-6s6 2 6.5 6"></path></svg></span><span>弊社</span></div><div class="case-bubble"><span class="step-label">対応内容</span><p>集計表の約3,000か所を見直し、壊れた計算式を修正しました。現在は社内のIT相談窓口も担当しています。</p></div></div>
+<div class="case-flow-row from-client"><div class="case-bubble"><span class="step-label">困りごと</span><p>Officeの更新後に報告書用のExcelが動かなくなりました。原価集計も手入力とコピーで行っていました。</p></div></div>
+<div class="case-flow-row from-minato"><div class="case-bubble"><span class="step-label">提案</span><p>Excelを止めていた設定を直し、費目ごとの合計が自動で出る集計表への作り替えをご提案しました。</p></div></div>
+<div class="case-flow-row from-minato"><div class="case-bubble"><span class="step-label">対応内容</span><p>集計表の約3,000か所を見直し、壊れた計算式を修正しました。現在は社内のIT相談窓口も担当しています。</p></div></div>
 </div>
 </article><article class="card case-story">
 <div class="case-heading"><div><p class="case-tag caption">食品・飲料メーカー</p><h3 class="case-title">通販サイトの構築と運用</h3></div></div>
 <div class="case-flow">
-<div class="case-flow-row from-client"><div class="case-person"><span aria-hidden="true" class="case-avatar"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5.5 20c.5-4 2.7-6 6.5-6s6 2 6.5 6"></path></svg></span><span>お客様</span></div><div class="case-bubble"><span class="step-label">困りごと</span><p>通販を始めたいものの、社内にサイトを作り運用できる人がいませんでした。以前の外注先が抜けた後は作業が止まっていました。</p></div></div>
-<div class="case-flow-row from-minato"><div class="case-person"><span aria-hidden="true" class="case-avatar minato-avatar"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5.5 20c.5-4 2.7-6 6.5-6s6 2 6.5 6"></path></svg></span><span>弊社</span></div><div class="case-bubble"><span class="step-label">提案</span><p>通販サイトを立ち上げ、注文から送り状発行、倉庫への出荷指示までをつなぐ計画を立てました。</p></div></div>
-<div class="case-flow-row from-minato"><div class="case-person"><span aria-hidden="true" class="case-avatar minato-avatar"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5.5 20c.5-4 2.7-6 6.5-6s6 2 6.5 6"></path></svg></span><span>弊社</span></div><div class="case-bubble"><span class="step-label">対応内容</span><p>商品登録とサイト運用を続けています。通常は月100〜200件、繁忙期は月500件規模の注文に対応しています。</p></div></div>
+<div class="case-flow-row from-client"><div class="case-bubble"><span class="step-label">困りごと</span><p>通販を始めたいものの、社内にサイトを作り運用できる人がいませんでした。以前の外注先が抜けた後は作業が止まっていました。</p></div></div>
+<div class="case-flow-row from-minato"><div class="case-bubble"><span class="step-label">提案</span><p>通販サイトを立ち上げ、注文から送り状発行、倉庫への出荷指示までをつなぐ計画を立てました。</p></div></div>
+<div class="case-flow-row from-minato"><div class="case-bubble"><span class="step-label">対応内容</span><p>商品登録とサイト運用を続けています。通常は月100〜200件、繁忙期は月500件規模の注文に対応しています。</p></div></div>
 </div>
 </article>
-
 <article class="card case-story">
 <div class="case-heading"><div><p class="case-tag caption">Webサービス運営</p><h3 class="case-title">AIサービスの改修支援</h3></div></div>
 <div class="case-flow">
-<div class="case-flow-row from-client"><div class="case-person"><span aria-hidden="true" class="case-avatar"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5.5 20c.5-4 2.7-6 6.5-6s6 2 6.5 6"></path></svg></span><span>お客様</span></div><div class="case-bubble"><span class="step-label">困りごと</span><p>AIを組み込んだサービスを直せる人が社内におらず、開発者本人のパソコンでしか動かせませんでした。</p></div></div>
-<div class="case-flow-row from-minato"><div class="case-person"><span aria-hidden="true" class="case-avatar minato-avatar"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5.5 20c.5-4 2.7-6 6.5-6s6 2 6.5 6"></path></svg></span><span>弊社</span></div><div class="case-bubble"><span class="step-label">提案</span><p>50〜100名の同時利用を想定し、利用者ごとにデータを分け、権限と利用上限を設定できる構成をご提案しました。</p></div></div>
-<div class="case-flow-row from-minato"><div class="case-person"><span aria-hidden="true" class="case-avatar minato-avatar"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5.5 20c.5-4 2.7-6 6.5-6s6 2 6.5 6"></path></svg></span><span>弊社</span></div><div class="case-bubble"><span class="step-label">対応内容</span><p>AIの応答速度を測定し、遅くなる条件を特定しました。重複していたAIへの呼び出しも解消しました。</p></div></div>
+<div class="case-flow-row from-client"><div class="case-bubble"><span class="step-label">困りごと</span><p>AIを組み込んだサービスを直せる人が社内におらず、開発者本人のパソコンでしか動かせませんでした。</p></div></div>
+<div class="case-flow-row from-minato"><div class="case-bubble"><span class="step-label">提案</span><p>50〜100名の同時利用を想定し、利用者ごとにデータを分け、権限と利用上限を設定できる構成をご提案しました。</p></div></div>
+<div class="case-flow-row from-minato"><div class="case-bubble"><span class="step-label">対応内容</span><p>AIの応答速度を測定し、遅くなる条件を特定しました。重複していたAIへの呼び出しも解消しました。</p></div></div>
 </div>
 </article>
 </div>
 <p class="case-foot lead">制作サンプルは、<a href="./cw.html">業務改善</a>・<a href="./cw-web.html">LP・HP</a>・<a href="./cw-social.html">LINE・SNS</a>のページでご覧いただけます。</p>
-<div class="hero-cta"><a class="btn btn-primary" href="#contact">無料で相談する</a><a class="btn btn-ghost" href="./pricing.html">料金を見る</a></div>
+<div class="hero-cta"><a class="btn btn-primary" href="#contact">無料で相談する</a><a class="sub-link" href="./pricing.html">料金を見る</a></div>
 </div>
 </section>
-<section aria-label="ご相談と関連サンプル" class="portfolio-review"><h2>操作サンプルで、依頼後の使い方を確かめる</h2><p>支援事例に加えて、業務の流れを試せる自主制作デモを用意しています。デモに表示する取引先や数値は架空で、掲載した支援事例とは区別しています。</p><p><strong>相談時にあると役立つ情報</strong><br/>近い業務、現在の手順、必要な画面や出力。</p><nav aria-label="操作・制作サンプル"><a href="./workflow.html" rel="noopener" target="_blank">業務連携 ↗<small>受付から台帳登録・担当通知まで</small></a><a href="./document-intake.html" rel="noopener" target="_blank">資料の転記 ↗<small>資料の確認から転記・出力まで</small></a><a href="./web-watch.html" rel="noopener" target="_blank">Web情報の差分 ↗<small>Web情報の収集と差分確認</small></a><a href="./case-management.html" rel="noopener" target="_blank">案件管理 ↗<small>問い合わせの受付と対応管理</small></a><a href="./ai-improvement.html" rel="noopener" target="_blank">AI導入と改善 ↗<small>業務の整理と月次の改善判断</small></a><a href="./ec-purchase.html" rel="noopener" target="_blank">EC購入導線 ↗<small>購入・定期購入・予約の流れ</small></a><a href="./knowledge-search.html" rel="noopener" target="_blank">社内資料検索 ↗<small>社内資料を検索し出典を確認</small></a><a href="./data-dashboard.html" rel="noopener" target="_blank">データ集計 ↗<small>CSVを検査して月別に集計</small></a><a href="./product-catalog.html" rel="noopener" target="_blank">商品データ整備 ↗<small>商品情報を整え確認済みだけ出力</small></a><a href="./sns-workflow.html" rel="noopener" target="_blank">SNS制作・承認 ↗<small>素材から原稿・承認・改善まで</small></a><a href="./sales-slides.html" rel="noopener" target="_blank">営業資料 ↗<small>構成と編集できる資料を確認</small></a></nav></section>
+<details class="extra"><summary><h2>操作サンプルで、依頼後の使い方を確かめる</h2></summary><section aria-label="ご相談と関連サンプル" class="portfolio-review"><p>支援事例に加えて、業務の流れを試せる自主制作デモを用意しています。デモに表示する取引先や数値は架空で、掲載した支援事例とは区別しています。</p><p><strong>相談時にあると役立つ情報</strong><br/>近い業務、現在の手順、必要な画面や出力。</p><nav aria-label="操作・制作サンプル"><a href="./workflow.html" rel="noopener" target="_blank">業務連携 ↗<small>受付から台帳登録・担当通知まで</small></a><a href="./document-intake.html" rel="noopener" target="_blank">資料の転記 ↗<small>資料の確認から転記・出力まで</small></a><a href="./web-watch.html" rel="noopener" target="_blank">Web情報の差分 ↗<small>Web情報の収集と差分確認</small></a><a href="./case-management.html" rel="noopener" target="_blank">案件管理 ↗<small>問い合わせの受付と対応管理</small></a><a href="./ai-improvement.html" rel="noopener" target="_blank">AI導入と改善 ↗<small>業務の整理と月次の改善判断</small></a><a href="./ec-purchase.html" rel="noopener" target="_blank">EC購入導線 ↗<small>購入・定期購入・予約の流れ</small></a><a href="./knowledge-search.html" rel="noopener" target="_blank">社内資料検索 ↗<small>社内資料を検索し出典を確認</small></a><a href="./data-dashboard.html" rel="noopener" target="_blank">データ集計 ↗<small>CSVを検査して月別に集計</small></a><a href="./product-catalog.html" rel="noopener" target="_blank">商品データ整備 ↗<small>商品情報を整え確認済みだけ出力</small></a><a href="./sns-workflow.html" rel="noopener" target="_blank">SNS制作・承認 ↗<small>素材から原稿・承認・改善まで</small></a><a href="./sales-slides.html" rel="noopener" target="_blank">営業資料 ↗<small>構成と編集できる資料を確認</small></a></nav></section></details>
 <section aria-labelledby="contact-heading" class="minato-contact" id="contact">
-<h2 id="contact-heading">近い事例がなくてもご相談いただけます</h2>
+<h2 class="long" id="contact-heading">近い事例がなくてもご相談いただけます</h2>
 <p>「うちの集計表も直せる？」「運用だけ頼める？」など、気になったことをお聞かせください。ご相談は無料です。</p>
 <div class="minato-actions">
 <a href="mailto:minato.ai.lab@gmail.com?subject=%E4%BA%8B%E4%BE%8B%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">メールで相談する</a>
@@ -217,19 +77,13 @@ html{scroll-behavior:auto}
 <a class="minato-address" href="mailto:minato.ai.lab@gmail.com?subject=%E4%BA%8B%E4%BE%8B%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">minato.ai.lab@gmail.com</a>
 </section>
 </main>
-<script>
-(function(){
-var b=document.querySelector(".menu-btn"),m=document.getElementById("mnav");
-if(!b||!m)return;
-b.addEventListener("click",function(){
-if(m.hasAttribute("hidden")){m.removeAttribute("hidden");b.setAttribute("aria-expanded","true");}
-else{m.setAttribute("hidden","");b.setAttribute("aria-expanded","false");}
-});
-})();
-</script>
-<script src="./minato-shell.js?v=8"></script>
-<script src="./minato-cursor.js?v=6"></script>
-<footer class="footer"><div class="container footer-in"><a class="footer-brand" href="./index.html">ミナト AI・IT コンサルティングラボ</a><nav aria-label="フッターナビゲーション" class="footer-nav"><a href="./index.html#services">サービス</a><a href="./cases.html">支援事例</a><a href="./cw.html">業務改善</a><a href="./cw.html#ai">AI導入</a><a href="./cw-web.html">LP・HP</a><a href="./cw-social.html">LINE・SNS</a><a href="./pricing.html">料金</a></nav></div></footer>
+
+
+
+<footer class="wrap">
+<div><b>ミナト AI・IT コンサルティングラボ</b></div>
+<nav aria-label="関連ページ"><a href="./cw.html#tools">業務ツール</a><a href="./ai-introduction.html">AI導入</a><a href="./cw.html#ai">AI活用例</a><a href="./cw-web.html">Web制作</a><a href="./cw-social.html">LINE・SNS</a><a href="./pricing.html#single">単発の料金</a></nav>
+<nav aria-label="サービスと事業者情報" style="margin-top:12px"><a href="./tools.html">業務改善</a><a href="./security.html">セキュリティ顧問</a><a href="./designs.html">LP・HP制作</a><a href="./sns-support.html">SNS運用支援</a><a href="./privacy-policy.html">プライバシーポリシー</a></nav></footer>
 <script defer="" src="./minato-chat.js?v=contact-1228"></script>
-</body>
+<script src="./assets/light-nav.js"></script><script>if(location.pathname.endsWith('/cases.html') && ['#tools','#design'].includes(location.hash)){location.replace(location.hash==='#tools'?'./tools.html':'./designs.html');}</script></body>
 </html>

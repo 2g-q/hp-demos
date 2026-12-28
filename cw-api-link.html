@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>サービス同士をつなぐ｜ミナト AI・IT コンサルティングラボ</title>
-<meta name="description" content="通販サイトの注文を配送会社の送り状発行へ。表計算をチャットへ。人が毎日コピーしている受け渡しを機械に任せた実例を載せています。">
+<meta content="通販サイトの注文を配送会社の送り状発行へ。表計算をチャットへ。人が毎日コピーしている受け渡しを機械に任せた実例を載せています。" name="description"/>
 <style>
 :root{--black:#0D0D0D;--white:#FFFFFF;--charcoal:#343541;--gray:#8E8EA0;--blue:#2563EB;
 --ink-60:rgba(13,13,13,.6);--tint-4:rgba(13,13,13,.04);--tint-8:rgba(13,13,13,.08);--tint-12:rgba(13,13,13,.12);--hairline:rgba(13,13,13,.14);
@@ -142,14 +143,43 @@ html{scroll-behavior:auto}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .chips span{padding:6px 14px;border:1px solid var(--hairline);border-radius:2.5rem;font-size:.875rem;line-height:1.25rem}
 </style>
-<meta name="robots" content="noindex">
-<link rel="stylesheet" href="./assets/unified-catalog.css"><link rel="stylesheet" href="assets/portfolio-page-theme.css?v=home-shell-2"><script src="assets/portfolio-page-theme.js?v=home-shell-2"></script><link rel="stylesheet" href="./assets/minato-portfolio-shell.css?v=e2">
-</head>
-<body class="unified-catalog minato-frame minato-demo"><header class="unified-header"><a href="./index.html"><img src="./assets/minato-e.svg?v=3" alt="ミナト AI・IT コンサルティングラボ" width="150" height="44"></a><nav aria-label="メインナビゲーション"><a href="./index.html#services">サービス</a><a aria-current="page" href="./cw.html">制作例</a><a href="./cases.html">支援事例</a><a href="./pricing.html">料金</a><a href="./index.html#contact">相談する</a></nav></header>
+<meta content="noindex" name="robots"/>
+<link href="./assets/unified-catalog.css" rel="stylesheet"/><link href="assets/portfolio-page-theme.css?v=home-shell-2" rel="stylesheet"/><script src="assets/portfolio-page-theme.js?v=home-shell-2"></script><link href="./assets/minato-portfolio-shell.css?v=e2" rel="stylesheet"/>
+<link href="./assets/light-frames.css" rel="stylesheet"/></head>
+<body class="unified-catalog minato-frame minato-demo light-exhibit"><header class="unified-header exhibit-header"><a href="./index.html"><img alt="ミナト AI・IT コンサルティングラボ" height="44" src="./assets/minato-e.svg?v=3" width="150"/></a><button aria-controls="minato-exhibit-menu" aria-expanded="false" aria-label="メニュー" class="exhibit-menu" type="button"><span aria-hidden="true"></span><span aria-hidden="true"></span></button><nav aria-label="メインナビゲーション" id="minato-exhibit-menu"><a href="./index.html#services">サービス</a><a aria-current="page" href="./cw.html">制作例</a><a href="./cases.html">支援事例</a><a href="./pricing.html">料金</a><a href="./index.html#contact">相談する</a></nav></header><script>(() => {
+  const header = document.querySelector('.exhibit-header');
+  const toggle = header.querySelector('.exhibit-menu');
+  const navigation = header.querySelector('nav');
 
+  function closeMenu(returnFocus) {
+    header.classList.remove('menu-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    if (returnFocus) toggle.focus();
+  }
 
-<div class="glow-top" aria-hidden="true"></div>
+  toggle.addEventListener('click', () => {
+    const open = header.classList.toggle('menu-open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  navigation.addEventListener('click', (event) => {
+    if (event.target.closest('a')) closeMenu(false);
+  });
+  document.addEventListener('click', (event) => {
+    if (!header.contains(event.target)) closeMenu(false);
+  });
+  document.addEventListener('focusin', (event) => {
+    if (!header.contains(event.target)) closeMenu(false);
+  });
+  window.matchMedia('(max-width: 760px)').addEventListener('change', () => closeMenu(false));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && header.classList.contains('menu-open')) {
+      closeMenu(true);
+    }
+  });
 
+  header.classList.add('menu-ready');
+})();</script>
+<div aria-hidden="true" class="glow-top"></div>
 <main>
 <section class="hero" id="top">
 <div class="container">
@@ -158,7 +188,6 @@ html{scroll-behavior:auto}
 <div class="hero-cta"><a class="btn btn-ghost" href="./cw.html">ほかの制作例を見る</a></div>
 </div>
 </section>
-
 <section class="sec">
 <div class="container">
 <div class="sec-head">
@@ -168,21 +197,21 @@ html{scroll-behavior:auto}
 <div class="sec-body">
 <article class="ex">
 <h3>通販の注文を、配送会社の送り状発行まで</h3>
-<div class="flow"><div class="flow-node"><b>通販サイト</b><span>注文データ</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node"><b>整形</b><span>配送会社の様式へ</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node"><b>送り状発行</b><span>そのまま登録</span></div></div>
+<div class="flow"><div class="flow-node"><b>通販サイト</b><span>注文データ</span></div><div aria-hidden="true" class="flow-arrow">→</div><div class="flow-node"><b>整形</b><span>配送会社の様式へ</span></div><div aria-hidden="true" class="flow-arrow">→</div><div class="flow-node"><b>送り状発行</b><span>そのまま登録</span></div></div>
 <p class="ex-step"><span class="step-label">困っていたこと</span>注文が入るたびに管理画面から一覧を落とし、配送会社の様式に貼り替えて、送り状を1件ずつ登録していました。年末年始は月500件規模になります。</p>
 <p class="ex-step"><span class="step-label">つないだもの</span>通販サイトから注文を取り出し、配送会社の様式に整えて、送り状発行のシステムへ登録するところまでを1本にしました。ログインもこちらで通します。</p>
 <p class="ex-step"><span class="step-label">どうなったか</span>ログインしていない状態から16.8秒で登録まで終わります。人が画面を操作する工程はありません。同じ注文を二重に登録しないよう、登録済みのものは止める仕組みを入れてあります。</p>
 </article>
 <article class="ex">
 <h3>注文の一覧を、倉庫へのチャット通知まで</h3>
-<div class="flow"><div class="flow-node"><b>通販サイト</b><span>当日の注文</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node"><b>表計算</b><span>出荷指示の形へ</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node"><b>チャット</b><span>倉庫へ自動送信</span></div></div>
+<div class="flow"><div class="flow-node"><b>通販サイト</b><span>当日の注文</span></div><div aria-hidden="true" class="flow-arrow">→</div><div class="flow-node"><b>表計算</b><span>出荷指示の形へ</span></div><div aria-hidden="true" class="flow-arrow">→</div><div class="flow-node"><b>チャット</b><span>倉庫へ自動送信</span></div></div>
 <p class="ex-step"><span class="step-label">困っていたこと</span>出荷の指示を人が毎日まとめて送っていました。送り忘れるとその日の出荷が止まります。</p>
 <p class="ex-step"><span class="step-label">つないだもの</span>決まった時刻に当日の注文を取り出し、出荷指示の形にまとめて、倉庫のチャットへ送るようにしました。処理はクラウド側で動きます。</p>
 <p class="ex-step"><span class="step-label">どうなったか</span>パソコンを開いていなくても決まった時刻に流れます。注文300件を取り出して送るところまで、人の操作なしで通ることを実測しています。</p>
 </article>
 <article class="ex">
 <h3>サービスの利用状況を、管理画面で見えるように</h3>
-<div class="flow"><div class="flow-node"><b>AIの提供元</b><span>応答の記録</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node"><b>データベース</b><span>待ち時間を蓄積</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node"><b>管理画面</b><span>数字で表示</span></div></div>
+<div class="flow"><div class="flow-node"><b>AIの提供元</b><span>応答の記録</span></div><div aria-hidden="true" class="flow-arrow">→</div><div class="flow-node"><b>データベース</b><span>待ち時間を蓄積</span></div><div aria-hidden="true" class="flow-arrow">→</div><div class="flow-node"><b>管理画面</b><span>数字で表示</span></div></div>
 <p class="ex-step"><span class="step-label">困っていたこと</span>「AIの応答が遅い」という声はあるものの、何が原因なのか分からない状態でした。心当たりで直しても、直ったかどうかも分かりません。</p>
 <p class="ex-step"><span class="step-label">つないだもの</span>呼び出しごとに、待ち時間と使った量と提供元からの上限情報を記録するようにし、管理画面から見えるようにしました。</p>
 <p class="ex-step"><span class="step-label">どうなったか</span>遅くなるのは前の呼び出しから60秒以内に呼んだときだけだと分かりました（60秒以内は中央値21.3秒、それより空けば2.6秒）。原因が数字で見えたので、無駄な重複呼び出しを1回から0回にできました。</p>
@@ -190,7 +219,6 @@ html{scroll-behavior:auto}
 </div>
 </div>
 </section>
-
 <section class="sec">
 <div class="container">
 <div class="sec-head">
@@ -202,7 +230,6 @@ html{scroll-behavior:auto}
 </div>
 </div>
 </section>
-
 <section class="contact" id="contact">
 <div class="container">
 <h2><span class="nw">つながるかどうか</span><span class="nw">だけでも</span><span class="nw">お答えします</span></h2>
@@ -211,7 +238,6 @@ html{scroll-behavior:auto}
 </div>
 </section>
 </main>
-
 <script>
 (function(){
 var b=document.querySelector(".menu-btn"),m=document.getElementById("mnav");
@@ -222,7 +248,7 @@ else{m.setAttribute("hidden","");b.setAttribute("aria-expanded","false");}
 });
 })();
 </script>
-<aside class="direct-contact-note" style="margin:32px auto 40px;max-width:1128px;padding:24px;background:#f3f6fa;color:#17212d;font:inherit"><p style="margin:0 0 12px">ご相談はメール・LINEから</p><a href="./index.html#contact" target="_top" style="color:#2454aa;text-decoration:underline;text-underline-offset:4px">お問い合わせ先を見る →</a></aside>
+<aside class="direct-contact-note" style="margin:32px auto 40px;max-width:1128px;padding:24px;background:#f3f6fa;color:#17212d;font:inherit"><p style="margin:0 0 12px">ご相談はメール・LINEから</p><a href="./index.html#contact" style="color:#2454aa;text-decoration:underline;text-underline-offset:4px" target="_top">お問い合わせ先を見る →</a></aside>
 <footer class="footer"><div class="container footer-in"><a class="footer-brand" href="./index.html">ミナト AI・IT コンサルティングラボ</a><nav aria-label="フッターナビゲーション" class="footer-nav"><a href="./index.html#services">サービス</a><a href="./cases.html">支援事例</a><a href="./cw.html">業務改善</a><a href="./cw.html#ai">AI導入</a><a href="./cw-web.html">LP・HP</a><a href="./cw-social.html">SNS支援</a><a href="./pricing.html">料金</a></nav></div></footer>
 </body>
 </html>

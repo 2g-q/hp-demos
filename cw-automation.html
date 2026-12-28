@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>自動化・データ処理 制作サンプル｜ミナト AI・IT コンサルティングラボ</title>
-<meta name="description" content="転記・集計・通知といった毎日の手作業を、実行ボタン1つで終わる仕組みに置き換えた制作サンプル集。処理時間はすべて手元で計測した実測値です。">
+<meta content="転記・集計・通知といった毎日の手作業を、実行ボタン1つで終わる仕組みに置き換えた制作サンプル集。処理時間はすべて手元で計測した実測値です。" name="description"/>
 <style>
 :root{--black:#0D0D0D;--white:#FFFFFF;--charcoal:#343541;--gray:#8E8EA0;--blue:#2563EB;
 --ink-60:rgba(13,13,13,.6);--tint-4:rgba(13,13,13,.04);--tint-8:rgba(13,13,13,.08);--tint-12:rgba(13,13,13,.12);--hairline:rgba(13,13,13,.14);
@@ -84,14 +85,43 @@ html{scroll-behavior:auto}
 *{transition:none!important;animation:none!important}
 }
 </style>
-<meta name="robots" content="noindex">
-<link rel="stylesheet" href="./assets/unified-catalog.css"><link rel="stylesheet" href="assets/portfolio-page-theme.css?v=home-shell-2"><script src="assets/portfolio-page-theme.js?v=home-shell-2"></script><link rel="stylesheet" href="./assets/minato-portfolio-shell.css?v=e2">
-</head>
-<body class="unified-catalog minato-frame minato-demo"><header class="unified-header"><a href="./index.html"><img src="./assets/minato-e.svg?v=3" alt="ミナト AI・IT コンサルティングラボ" width="150" height="44"></a><nav aria-label="メインナビゲーション"><a href="./index.html#services">サービス</a><a aria-current="page" href="./cw.html">制作例</a><a href="./cases.html">支援事例</a><a href="./pricing.html">料金</a><a href="./index.html#contact">相談する</a></nav></header>
+<meta content="noindex" name="robots"/>
+<link href="./assets/unified-catalog.css" rel="stylesheet"/><link href="assets/portfolio-page-theme.css?v=home-shell-2" rel="stylesheet"/><script src="assets/portfolio-page-theme.js?v=home-shell-2"></script><link href="./assets/minato-portfolio-shell.css?v=e2" rel="stylesheet"/>
+<link href="./assets/light-frames.css" rel="stylesheet"/></head>
+<body class="unified-catalog minato-frame minato-demo light-exhibit"><header class="unified-header exhibit-header"><a href="./index.html"><img alt="ミナト AI・IT コンサルティングラボ" height="44" src="./assets/minato-e.svg?v=3" width="150"/></a><button aria-controls="minato-exhibit-menu" aria-expanded="false" aria-label="メニュー" class="exhibit-menu" type="button"><span aria-hidden="true"></span><span aria-hidden="true"></span></button><nav aria-label="メインナビゲーション" id="minato-exhibit-menu"><a href="./index.html#services">サービス</a><a aria-current="page" href="./cw.html">制作例</a><a href="./cases.html">支援事例</a><a href="./pricing.html">料金</a><a href="./index.html#contact">相談する</a></nav></header><script>(() => {
+  const header = document.querySelector('.exhibit-header');
+  const toggle = header.querySelector('.exhibit-menu');
+  const navigation = header.querySelector('nav');
 
+  function closeMenu(returnFocus) {
+    header.classList.remove('menu-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    if (returnFocus) toggle.focus();
+  }
 
+  toggle.addEventListener('click', () => {
+    const open = header.classList.toggle('menu-open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  navigation.addEventListener('click', (event) => {
+    if (event.target.closest('a')) closeMenu(false);
+  });
+  document.addEventListener('click', (event) => {
+    if (!header.contains(event.target)) closeMenu(false);
+  });
+  document.addEventListener('focusin', (event) => {
+    if (!header.contains(event.target)) closeMenu(false);
+  });
+  window.matchMedia('(max-width: 760px)').addEventListener('change', () => closeMenu(false));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && header.classList.contains('menu-open')) {
+      closeMenu(true);
+    }
+  });
 
-<div class="glow-top" aria-hidden="true"></div>
+  header.classList.add('menu-ready');
+})();</script>
+<div aria-hidden="true" class="glow-top"></div>
 <main>
 <section class="hero" id="top">
 <div class="container">
@@ -100,7 +130,6 @@ html{scroll-behavior:auto}
 <div class="hero-cta"><a class="btn btn-ghost" href="./cw.html">ほかの制作例を見る</a></div>
 </div>
 </section>
-
 <section class="sec">
 <div class="container">
 <div class="sec-head">
@@ -113,7 +142,7 @@ html{scroll-behavior:auto}
 <p class="ex-step"><span class="step-label">困っていたこと</span>公開サイトに載っている情報を、1件ずつ開いてはコピーして表に貼っていました。100件で1時間以上かかり、貼り間違いも起きます。</p>
 <p class="ex-step"><span class="step-label">作った仕組み</span>サイトから情報を自動で集めて、色付きの見出しと絞り込み機能を付けた表(Excel)に整えて出すようにしました。</p>
 <p class="ex-step"><span class="step-label">どうなったか</span>書籍100件の収集が約10秒で終わります。人がコピーしないので、貼り間違いは起きません。</p>
-<div class="ex-shot"><img src="pf/sample1-scraping.jpg?v=d11b4569" alt="集めた情報を整えたExcelの画面" loading="lazy"></div>
+<div class="ex-shot"><img alt="集めた情報を整えたExcelの画面" loading="lazy" src="pf/sample1-scraping.jpg?v=d11b4569"/></div>
 <p class="ex-cap caption muted-caption">出力例：集めた情報を整えた表</p>
 </article>
 <article class="ex">
@@ -121,7 +150,7 @@ html{scroll-behavior:auto}
 <p class="ex-step"><span class="step-label">困っていたこと</span>フォームの回答を毎朝人が確認し、表に貼り替えて、担当者へ連絡していました。毎朝30分かかります。</p>
 <p class="ex-step"><span class="step-label">作った仕組み</span>回答が届いた瞬間に、表への転記、集計表の更新、担当者への内容入りメールまでが自動で流れるようにしました。表計算に元からある仕組みで動くので、サーバー代はかかりません。</p>
 <p class="ex-step"><span class="step-label">どうなったか</span>毎朝の30分が0分になりました。届いたそばから処理されるので、見落としも起きません。</p>
-<div class="ex-shot"><img src="pf/sample2-gas.jpg?v=087beb43" alt="フォームからの転記・集計・通知を自動化した画面" loading="lazy"></div>
+<div class="ex-shot"><img alt="フォームからの転記・集計・通知を自動化した画面" loading="lazy" src="pf/sample2-gas.jpg?v=087beb43"/></div>
 <p class="ex-cap caption muted-caption">導入前後の比較</p>
 </article>
 <article class="ex">
@@ -129,7 +158,7 @@ html{scroll-behavior:auto}
 <p class="ex-step"><span class="step-label">困っていたこと</span>取引先から届く請求書のPDFを、1枚ずつ開いて番号・日付・金額を表に打ち直していました。打ち間違いにも気づきにくい作業です。</p>
 <p class="ex-step"><span class="step-label">作った仕組み</span>溜まったPDFをまとめて読み取り、1枚1行の表(Excel)に並べるようにしました。読み取れなかった箇所には赤い印を付け、金額は自動で検算します。</p>
 <p class="ex-step"><span class="step-label">どうなったか</span>10枚の取り込みが0.12秒で終わります。読めなかった箇所が赤で残るので、間違いをそのまま流しません。</p>
-<div class="ex-shot"><img src="pf/sample3-pdf.jpg?v=2bd39cf4" alt="請求書PDFを1枚1行のExcelに変換した画面" loading="lazy"></div>
+<div class="ex-shot"><img alt="請求書PDFを1枚1行のExcelに変換した画面" loading="lazy" src="pf/sample3-pdf.jpg?v=2bd39cf4"/></div>
 <p class="ex-cap caption muted-caption">PDF(左)を1枚1行の表(右)へ</p>
 </article>
 <article class="ex">
@@ -137,7 +166,7 @@ html{scroll-behavior:auto}
 <p class="ex-step"><span class="step-label">困っていたこと</span>出どころの違う名簿を合わせると、同じ会社が「(株)」「株式会社」など違う書き方で何行も重複していました。</p>
 <p class="ex-step"><span class="step-label">作った仕組み</span>書き方のゆれを揃えて、同じ会社どうしを1つにまとめるようにしました。</p>
 <p class="ex-step"><span class="step-label">どうなったか</span>3つの名簿・59行が、0.1秒で実体どおりの29社に整理されました(重複30件を除去)。</p>
-<div class="ex-shot"><img src="pf/sample4-cleansing.jpg?v=5c1f0118" alt="名簿の表記ゆれ・重複を整理した前後比較の画面" loading="lazy"></div>
+<div class="ex-shot"><img alt="名簿の表記ゆれ・重複を整理した前後比較の画面" loading="lazy" src="pf/sample4-cleansing.jpg?v=5c1f0118"/></div>
 <p class="ex-cap caption muted-caption">表記のゆれ・重複を整理(前後比較)</p>
 </article>
 <article class="ex">
@@ -145,7 +174,7 @@ html{scroll-behavior:auto}
 <p class="ex-step"><span class="step-label">困っていたこと</span>取引先のシステムにある商品情報が変わっていないか、人が一覧を見比べて確かめていました。</p>
 <p class="ex-step"><span class="step-label">作った仕組み</span>商品情報を自動で取り寄せて前回の控えと突き合わせ、変わった行だけを色分けして出すようにしました(緑=新規／黄=価格／青=在庫／赤=廃番)。</p>
 <p class="ex-step"><span class="step-label">どうなったか</span>33件の突き合わせが0.01秒で終わり、変わった16行だけを見ればよくなりました。</p>
-<div class="ex-shot"><img src="pf/sample5-api.jpg?v=f4803d75" alt="変更のあった行だけを色分けして抽出した画面" loading="lazy"></div>
+<div class="ex-shot"><img alt="変更のあった行だけを色分けして抽出した画面" loading="lazy" src="pf/sample5-api.jpg?v=f4803d75"/></div>
 <p class="ex-cap caption muted-caption">変わった行だけを色分けで抽出</p>
 </article>
 <article class="ex">
@@ -153,8 +182,8 @@ html{scroll-behavior:auto}
 <p class="ex-step"><span class="step-label">困っていたこと</span>売上の記録(CSV)はあるのに、グラフにするのは毎回手作業でした。</p>
 <p class="ex-step"><span class="step-label">作った仕組み</span>記録を読み込むだけで、分類別・月別・店舗別のグラフが自動でできる画面を作りました。期間を切り替えると、すべてのグラフが連動します。</p>
 <p class="ex-step"><span class="step-label">どうなったか</span>毎朝、同じ画面を開くだけで数字が見える状態になります。実際に触って動かせるデモを公開しています。</p>
-<a class="card-link" href="./cw-dashboard.html" target="_blank" rel="noopener">画面デモを触ってみる</a>
-<div class="ex-shot"><img src="pf/sample6-dashboard.jpg?v=9b134479" alt="売上ダッシュボードの画面" loading="lazy"></div>
+<a class="card-link" href="./cw-dashboard.html" rel="noopener" target="_blank">画面デモを触ってみる</a>
+<div class="ex-shot"><img alt="売上ダッシュボードの画面" loading="lazy" src="pf/sample6-dashboard.jpg?v=9b134479"/></div>
 <p class="ex-cap caption muted-caption">記録から自動生成／分類別・月別・店舗別</p>
 </article>
 <article class="ex">
@@ -162,13 +191,12 @@ html{scroll-behavior:auto}
 <p class="ex-step"><span class="step-label">困っていたこと</span>アンケートの自由記述を、人が1件ずつ読んで分類していました。件数が増えるほど集計が遅れます。</p>
 <p class="ex-step"><span class="step-label">作った仕組み</span>記述を内容ごとに自動で仕分け、良い評価か悪い評価かの傾向も判定するようにしました。機械が迷ったものはAIが補い、最後は全件人の目で確かめます。</p>
 <p class="ex-step"><span class="step-label">どうなったか</span>80件の仕分けが0.031秒で終わり、8割は自動で片付きます。人は残りの2割の確認に集中できます。</p>
-<div class="ex-shot"><img src="pf/sample7-classify.jpg?v=ae8b64bc" alt="自由記述を分類ごとに自動で仕分けた画面" loading="lazy"></div>
+<div class="ex-shot"><img alt="自由記述を分類ごとに自動で仕分けた画面" loading="lazy" src="pf/sample7-classify.jpg?v=ae8b64bc"/></div>
 <p class="ex-cap caption muted-caption">分類ごとの自動仕分け結果</p>
 </article>
 </div>
 </div>
 </section>
-
 <section class="sec">
 <div class="container">
 <div class="sec-head">
@@ -190,7 +218,6 @@ html{scroll-behavior:auto}
 </div>
 </div>
 </section>
-
 <section class="contact" id="contact">
 <div class="container">
 <h2><span class="nw">その手作業、</span><span class="nw">自動にできるか</span><span class="nw">お答えします</span></h2>
@@ -199,12 +226,11 @@ html{scroll-behavior:auto}
 </div>
 </section>
 </main>
-
 <!-- demo-fict:start 架空サンプルの注記(2026-09-04 上部の帯からフッターへ移設) -->
 <style>#demo-fict{margin:0;padding:20px 20px 28px;background:#fff;color:rgba(13,13,13,.6);border-top:1px solid rgba(13,13,13,.14);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;font-size:13px;line-height:1.7;text-align:center}@media print{#demo-fict{display:none}}</style>
 <div id="demo-fict">これは自動化ツールの制作サンプル集です。画面のデータはサンプル用に用意したもの、処理時間は手元での実測値です。</div>
 <!-- demo-fict:end -->
-<aside class="direct-contact-note" style="margin:32px auto 40px;max-width:1128px;padding:24px;background:#f3f6fa;color:#17212d;font:inherit"><p style="margin:0 0 12px">ご相談はメール・LINEから</p><a href="./index.html#contact" target="_top" style="color:#2454aa;text-decoration:underline;text-underline-offset:4px">お問い合わせ先を見る →</a></aside>
+<aside class="direct-contact-note" style="margin:32px auto 40px;max-width:1128px;padding:24px;background:#f3f6fa;color:#17212d;font:inherit"><p style="margin:0 0 12px">ご相談はメール・LINEから</p><a href="./index.html#contact" style="color:#2454aa;text-decoration:underline;text-underline-offset:4px" target="_top">お問い合わせ先を見る →</a></aside>
 <footer class="footer"><div class="container footer-in"><a class="footer-brand" href="./index.html">ミナト AI・IT コンサルティングラボ</a><nav aria-label="フッターナビゲーション" class="footer-nav"><a href="./index.html#services">サービス</a><a href="./cases.html">支援事例</a><a href="./cw.html">業務改善</a><a href="./cw.html#ai">AI導入</a><a href="./cw-web.html">LP・HP</a><a href="./cw-social.html">SNS支援</a><a href="./pricing.html">料金</a></nav></div></footer>
 </body>
 </html>
