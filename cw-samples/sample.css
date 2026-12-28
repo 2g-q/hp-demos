@@ -1,0 +1,7 @@
+.sample-bar{box-sizing:border-box!important;display:flex!important;align-items:center;justify-content:space-between;gap:10px;max-width:1128px;width:calc(100% - 40px);min-height:54px;margin:0 auto!important;position:relative;z-index:2;font:500 13px/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;letter-spacing:.02em}
+.sample-bar a,.sample-bar span{display:inline-flex;align-items:center;color:#1f2d42!important;background:rgba(255,255,255,.92);border:1px solid rgba(35,52,80,.1);border-radius:24px;padding:5px 12px;text-decoration:none!important;font-size:13px!important;font-weight:500;box-shadow:0 1px 5px #18264309}
+.sample-bar a{min-height:40px;box-sizing:border-box}
+.sample-bar a:hover{background:white;color:#1743a1!important}
+.sample-bar a:focus-visible{outline:3px solid #367eff;outline-offset:3px}
+@media(max-width:360px){.sample-bar{width:calc(100% - 24px)}.sample-bar span{font-size:11px!important}}
+@media print{.sample-bar{display:none!important}}
