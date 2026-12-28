@@ -35,7 +35,6 @@
       <div class="work-body">
         <p class="work-meta">${purpose}</p>
         <h3>${name}<span class="work-title">${title}</span></h3>
-        <p class="desc">${description}</p>
         <div class="work-features"><span>${feature1}</span><span>${feature2}</span></div>
         <span class="card-link">サイトを開く</span>
       </div>`;

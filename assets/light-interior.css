@@ -145,3 +145,49 @@ main>details.extra:has(+details.extra){margin-bottom:0}
   .intro.inner-title p{max-width:100%;font-size:clamp(14px,3.65vw,16px)}
   .sheet-content .asof{margin-top:-22px}
 }
+
+.intro.inner-title h1{font-size:clamp(28px,4vw,50px);line-height:1.32}
+.intro.inner-title p{max-width:38em;line-height:1.75}
+.inner-title:has(+nav){margin-bottom:32px}
+main>.ad-nav{margin-bottom:clamp(48px,6vw,84px)}
+main>.ad-nav a{display:inline-flex;align-items:center;min-height:44px}
+main .hero-cta a:not(.btn){display:inline-flex;align-items:center;min-height:44px}
+main .fee-note{margin-bottom:var(--rhythm);font-size:15px}
+main #deliverables{margin-top:52px}
+main details.extra:has(>#report){margin-block:0 var(--rhythm)}
+main details.extra:has(>#cost){margin-top:28px}
+main #cost{margin-top:0}
+main #cost h3{font-size:18px}
+@media(max-width:760px){
+ .intro.inner-title h1{font-size:clamp(25px,7.65vw,35px)}
+ main>.ad-nav{gap:0 18px;font-size:14px}
+ main :is(.sec-head,.case-bubble,.ad-introtext,.extra,.sheet-content) p{font-size:15px}
+ .inner-title:has(+nav){margin-bottom:24px}
+}
+@media print{
+ body:has(.sheet-content) .inner-title{padding:0;margin:0 0 16px}
+ body:has(.sheet-content) h1{font-size:24px}
+ body:has(.sheet-content) :is(.sheet-content,.intro p){font-size:12px;line-height:1.6}
+ .sheet-content h2{margin:20px 0 8px;padding-top:12px;font-size:18px}
+ .sheet-content :is(td,th){padding-block:10px}
+ .sheet-content p{font-size:13px!important;line-height:1.65}
+ .sheet-content .hero-cta{display:none}
+}
+
+main>.extra:has(+details.extra){margin-bottom:0}
+main .sheet-content .name{font-size:clamp(15px,4.6vw,22px);text-wrap:balance}
+main .sec-head .lead, main .case-bubble p{max-width:40em}
+main .intro.inner-title p span{display:inline-block}
+main .sec-head .lead,main .case-bubble p,#services .route p,#cases p{word-break:auto-phrase}
+@media(max-width:760px){
+ .inner-title p span{display:block}
+ .sheet-content .name{font-size:17px}
+}
+
+@media print{
+ .sheet-content tr{display:table-row}
+ .sheet-content th,.sheet-content td{display:table-cell;font-size:12px}
+ .sheet-content th{width:27%}
+ .sheet-content .name{font-size:17px}
+ .sheet-content{margin-bottom:0!important}
+}
