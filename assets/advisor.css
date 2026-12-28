@@ -1,0 +1,58 @@
+body.security-page .ad-wrap {width:min(1100px,90%);margin-inline:auto}
+.security-page main [id] {scroll-margin-top:92px}
+.security-page .ad-intro {display:grid;grid-template-columns:1fr 1.035fr;align-items:center;gap:4%;padding:clamp(54px,6vw,92px) 0}
+.security-page .ad-intro>* {min-width:0}
+body.security-page .ad-intro .office-symbol {width:100%;margin:0;max-width:none}
+body.security-page .ad-intro #title {font-size:clamp(32px,3.65vw,48px);line-height:1.36;letter-spacing:-.025em;font-weight:600;color:#182637;margin:14px 0 20px}
+body.security-page .ad-over {font-size:16px;color:#215cd7;font-weight:600}
+body.security-page .ad-copy,body.security-page .ad-introtext {color:#364860;font-size:16px;line-height:1.95;max-width:48em}
+body.security-page .ad-price {margin:20px 0 16px;font-size:15px;color:#182637;font-weight:600}
+body.security-page .ad-intro .hero-cta {display:flex;gap:12px;flex-wrap:wrap;margin:0;justify-content:flex-start}
+body.security-page .ad-intro .btn {display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:10px;font-weight:600;font-size:14px;line-height:1.6;text-decoration:none;min-height:48px}
+body.security-page .ad-intro .btn-primary {background:#215cd7;color:white;border:1px solid #215cd7}
+body.security-page .ad-intro .btn-ghost {background:white;color:#214b8b;border:1px solid #bbcce4}
+body.security-page .ad-intro .btn:hover {filter:brightness(.94)}
+.security-page .ad-nav {display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;padding:12px 0;border-block:1px solid #d9e2ed}
+.security-page .ad-nav a,.security-page #advisor a,.security-page .ad-report a,.security-page .ad-section .security-note a {color:#1b55b6;text-decoration:underline;text-underline-offset:4px}
+.security-page .ad-nav a {display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:500;text-decoration:none}
+.security-page .ad-nav a:hover {text-decoration:underline}
+.security-page .ad-section {padding:clamp(48px,6vw,84px) 0}
+body.security-page .ad-wrap h2 {font-size:clamp(24px,2.6vw,34px);line-height:1.5;font-weight:600;letter-spacing:-.02em;margin:0 0 16px;color:#17212d}
+.security-page .ad-list {margin:32px 0 18px}
+.security-page .ad-list>div {display:grid;grid-template-columns:23% 1fr;gap:8px 20px;border-top:1px solid #d9e2ed;padding:23px 0}
+.security-page .ad-list>div:last-child {border-bottom:1px solid #d9e2ed}
+.security-page .ad-list dt {color:#1d54af;font-size:16px;font-weight:600}
+.security-page .ad-list dd {margin:0;font-size:15px;line-height:1.9;color:#435369}
+.security-page .ad-list strong {display:block;font-weight:600;color:#182637;margin-bottom:4px;font-size:18px;line-height:1.65}
+body.security-page .ad-report {border-radius:18px;background:#16273e;color:#d9e4f1;padding:clamp(24px,4vw,60px)}
+body.security-page .ad-report :is(.ad-over,dt,a) {color:#a7caff}
+body.security-page .ad-report :is(h2,strong) {color:white}
+body.security-page .ad-report h2 {margin:12px 0}
+body.security-page .ad-report :is(dd,h2+p) {color:#d9e4f1}
+body.security-page .ad-report .ad-list>div {border-color:#465770}
+body.security-page .ad-cost {margin-top:36px;padding:clamp(22px,3vw,38px);border-radius:16px;background:#eff5fd}
+body.security-page .ad-cost h3 {font-size:clamp(19px,2vw,24px);line-height:1.6;margin-bottom:10px}
+.security-page .ad-cost p {max-width:49em}
+.security-page .ad-calc {display:flex;align-items:center;flex-wrap:wrap;gap:14px 32px;margin:24px 0 16px}
+.security-page .ad-calc label {display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px}
+.security-page .ad-calc input {width:9em;max-width:100%;padding:10px 14px;border:1px solid #9bb0c7;border-radius:8px;background:white;font:inherit;font-size:17px;color:#16273e}
+.security-page .ad-calc output {font-weight:600;font-size:19px;line-height:1.6;color:#194ca6}
+body.security-page #advisor p {margin:0 0 16px}
+@media(max-width:930px){
+  .security-page .ad-intro {grid-template-columns:1fr;gap:32px}
+  body.security-page .ad-intro .office-symbol {max-width:580px;justify-self:center}
+  body.security-page .ad-intro #title {font-size:clamp(27px,7.9vw,44px)}
+  .security-page .ad-nav {justify-content:flex-start}
+}
+@media(max-width:700px){
+  .security-page .ad-intro {padding:38px 0 30px;gap:26px}
+  body.security-page .ad-intro .hero-cta {gap:10px}
+  body.security-page .ad-intro .btn {width:100%}
+  body.security-page .ad-price,.security-page .ad-nav a {font-size:14px}
+  .security-page .ad-nav {gap:0 18px}
+  .security-page .ad-list>div {grid-template-columns:1fr;padding:18px 0}
+  .security-page .ad-list strong {font-size:17px}
+  .security-page .ad-list dt {font-size:14px}
+  body.security-page .ad-report h2 {font-size:22px}
+  body.security-page .ad-report .ad-over {font-size:14px}
+}

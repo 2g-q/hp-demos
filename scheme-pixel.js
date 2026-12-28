@@ -1458,6 +1458,7 @@
     canvas.addEventListener("mouseleave", onMouseLeave);
     canvas.addEventListener("click", onClick);
 
+    if (document.querySelector(".service-pair")) draw(NOON_MS);
     if (typeof IntersectionObserver === "function") {
       observer = new IntersectionObserver(function (entries) {
         visible = entries[0].isIntersecting && entries[0].intersectionRatio >= 0.5;

@@ -1,0 +1,36 @@
+body.minato-main .service-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:34px auto 0;max-width:960px;scroll-margin-top:30px}
+body.minato-main .service-route{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;text-align:left;text-decoration:none;background:rgba(255,255,255,.84);border:1px solid #cedbed;border-radius:var(--card-radius,20px);box-shadow:0 10px 32px #173f7709;padding:28px 32px;transition:border-color .15s,background .15s}
+body.minato-main .service-route:hover,body.minato-main .service-route:focus-visible{background:white;border-color:#7394ce}
+body.minato-main .service-route h2{font:500 clamp(21px,2.1vw,26px)/1.5 var(--body-font);color:#17212d;margin:0;letter-spacing:-.025em}
+body.minato-main .service-route p{margin:12px 0 17px;max-width:none;color:#475569;font:400 16px/1.85 var(--body-font);text-align:left;word-break:normal;text-wrap:pretty}
+body.minato-main .service-route .card-link{margin-top:auto;font-size:14px;color:#2454aa;text-decoration:none}
+body.minato-main main>.hero:has(.service-pair) .office-symbol{margin-top:40px}
+body.minato-main.security-page main :is(.ad-nav,.ad-section,.ad-report){width:min(1088px,100% - 40px)}
+body.minato-main.security-page main .ad-section{padding-block:var(--section-gap)}
+body.minato-main.security-page .ad-section h2,body.minato-main.security-page .ad-report h2{font:500 clamp(23px,2.6vw,28px)/1.55 var(--body-font);letter-spacing:-.02em;text-wrap:pretty}
+body.minato-main.security-page .ad-nav{margin-top:24px;justify-content:center;gap:2px 34px}
+body.minato-main.security-page .ad-nav a{font-size:14px}
+body.minato-main.security-page .ad-list strong{font-weight:500}
+body.minato-main #security-plans .single-link{margin-top:22px}
+body.minato-main #security-plans .price-cap{display:block}
+body.minato-main #security-plans .plan-name{font-size:18px;line-height:1.5}
+@media(max-width:900px){
+body.minato-main .service-pair{gap:16px}
+body.minato-main .service-route{padding:22px}
+}
+@media(max-width:760px){
+body.minato-main .service-pair{margin-top:22px;grid-template-columns:1fr;gap:14px}
+body.minato-main .service-route{padding:18px 20px}
+body.minato-main .service-route p{margin:8px 0 10px;font-size:15px;line-height:1.8}
+body.minato-main.security-page .ad-nav{gap:0 18px}
+body.minato-main main>.hero:has(.service-pair) .office-symbol{margin-top:26px}
+}
+@media(max-width:370px){
+body.minato-main main>.hero:has(.service-pair) h1{font-size:25px!important}
+body.minato-main .service-route h2{font-size:20px}
+}
+body.minato-main .service-pair .service-route .card-link{min-height:26px}
+@media(min-width:768px) and (max-width:940px){
+ body.minato-main :is(#plans,#security-plans) .plan .price-num{font-size:clamp(25px,3.3vw,31px)!important}
+ body.minato-main :is(#plans,#security-plans) .plan{padding-inline:18px}
+}
