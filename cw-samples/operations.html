@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>受注の照合と閲覧権限のテスト｜操作デモ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#e0eeff,transparent 57%),#f6f9fd;color:#122137;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;min-height:100vh}
+main{width:min(860px,92%);margin:auto;padding:clamp(24px,6vw,72px) 0}nav,header,.line,.item,.actions{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav{font-size:14px;margin-bottom:36px}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+header{justify-content:flex-start;gap:26px;border-bottom:1px solid #b8c9db}
+header a{font-weight:600;padding:10px 0;border-bottom:3px solid transparent;color:#53677e}header [aria-current]{color:#064bb0;border-color:currentColor}
+h1{font-size:clamp(23px,4vw,34px);letter-spacing:-.02em;line-height:1.42;margin:28px 0 8px}p{margin:0;color:#455770;text-wrap:pretty}article{margin-top:25px;background:white;box-shadow:0 10px 42px #214b7d0f;border:1px solid #dce6ef;border-radius:20px;padding:clamp(16px,4vw,34px)}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #b1c2d4;background:white;min-height:44px;padding:7px 14px;border-radius:10px;font-size:15px}
+button:hover,select:hover{background:#f0f6fd}button.primary{background:#133e81;color:white;border-color:transparent}button.primary:hover{background:#092955}button:disabled{opacity:.55;cursor:default}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #1287e0;outline-offset:3px}
+.item{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.1fr;gap:10px;padding:15px 0;border-bottom:1px solid #e6edf3;font-variant-numeric:tabular-nums}.thead{font-size:13px;color:#50677c;padding-top:0}.item>:last-child{text-align:right}
+.actions{margin-top:22px;justify-content:flex-start;flex-wrap:wrap;gap:10px}.ok{color:#006551}.hold{color:#974400}.message{margin:22px 0 0;background:#eef5fc;padding:14px 18px;border-radius:12px;color:#123969;font-size:15px}
+.line{justify-content:flex-start;flex-wrap:wrap;margin:0 0 20px}.line label{display:grid;gap:6px;font-size:13px;color:#44596d}.line select{color:#132337}
+small{display:block;color:#485f78;font-size:13px;margin:22px 0}.note{margin-top:18px;font-size:14px}b{font-weight:600}
+@media(max-width:560px){.item{font-size:14px;gap:4px;grid-template-columns:1fr .9fr .9fr 1fr}.thead{font-size:12px}header{gap:16px}header a{font-size:15px}.line{display:grid;grid-template-columns:1fr 1fr;gap:8px}.line select{width:100%;padding:6px 3px;font-size:14px}.actions button{font-size:14px;padding:7px 10px}nav{margin-bottom:20px;font-size:12px}p{font-size:15px}}
+</style>
+<main>
+<nav><a href="./index.html">← 制作例一覧</a><span>自主制作デモ · 架空データ</span></nav>
+<header><a href="#orders" id="ordersTab">受注の自動照合</a><a href="#access" id="accessTab">閲覧権限のテスト</a></header>
+<section id="shipping">
+<h1>送り状と注文の数が合わないとき</h1>
+<p>注文は3件。うち1件だけ、送り状が足りません。照合して出荷できる注文を確認してください。</p>
+<article>
+<div class="item thead"><span>注文番号</span><span>荷物</span><span>送り状</span><span>判定</span></div>
+<div id="rows"></div>
+<div class="actions"><button id="match" class="primary">注文を照合</button><button id="fix" hidden>不足分を追加</button><button id="reset">最初に戻す</button></div>
+<p class="message" id="result" role="status"></p>
+</article>
+<p class="note">注文番号ごとに荷物と送り状の数を比較します。再照合しても、処理済みの注文は二重に登録しません。</p>
+</section>
+<section id="permissions" hidden>
+<h1>取引先から見える情報を確かめる</h1>
+<p>同じ出荷システムを自社と取引先が使う想定です。利用者と対象を切り替えてください。</p>
+<article>
+<div class="line">
+<label>利用者<select id="person"><option>自社の管理者</option><option selected>青葉商店</option><option>若葉商店</option></select></label>
+<label>表示する注文<select id="owner"><option>青葉商店</option><option selected>若葉商店</option></select></label>
+</div>
+<div class="item thead"><span>注文番号</span><span>商品</span><span>数量</span><span>判定</span></div>
+<div id="visibleOrders"></div>
+<p class="message" id="reason" role="status"></p>
+</article>
+<p class="note">自社の管理者は両社の注文、取引先は自社分だけを閲覧できます。実際の開発では、画面の表示とデータベースから取得できる内容の両方を検証します。</p>
+</section>
+<small>動作を説明するためのシミュレーションです。実際の出荷やサーバーへの送信はありません。</small>
+</main>
+<script>
+const byId=id=>document.getElementById(id)
+const orders=[['A-101',1,1,0,'紅茶',6],['A-102',2,1,0,'煎茶',12],['W-103',1,1,1,'麦茶',4]]
+const registered=new Set()
+let checked=false
+function line(items,state,cls=''){
+ const el=document.createElement('div');el.className='item'
+ for(const value of items){const span=document.createElement('span');span.textContent=value;el.append(span)}
+ const label=document.createElement('b');label.className=cls;label.textContent=state;el.append(label);return el
+}
+function show(){
+ byId('rows').replaceChildren(...orders.map(([id,n,m])=>line([id,n+'個',m+'枚'],registered.has(id)?'登録済み':checked?'保留':'未照合',registered.has(id)?'ok':checked?'hold':'')))
+ byId('fix').hidden=!checked||orders[1][2]===2
+ byId('match').textContent=checked?'再照合':'注文を照合'
+}
+byId('match').onclick=()=>{
+ checked=true
+ const before=registered.size
+ for(const [id,n,m] of orders)if(n===m)registered.add(id)
+ byId('result').textContent='新規登録 '+(registered.size-before)+'件 ／ 登録済み '+registered.size+'件。'+(registered.size===3?'すべての注文がそろいました。':'A-102 は送り状が1枚不足しています。')
+ show()
+}
+byId('fix').onclick=()=>{orders[1][2]=2;show();byId('result').textContent='A-102 の送り状を1枚追加しました。再照合すると、保留中の注文だけを登録します。';byId('match').focus()}
+function reset(){registered.clear();checked=false;orders[1][2]=1;show();byId('result').textContent='照合すると、数量が一致した注文だけを出荷一覧に登録します。'}
+byId('reset').onclick=reset
+function checkAccess(){
+ const person=byId('person').selectedIndex,owner=byId('owner').selectedIndex
+ const allow=person===0||person===owner+1
+ const rows=orders.filter(o=>o[3]===owner)
+ byId('visibleOrders').replaceChildren(...(allow?rows.map(o=>line([o[0],o[4],o[5]+'点'],'閲覧可','ok')):[line(['—','—','—'],'非表示','hold')]))
+ byId('reason').textContent=allow?(person===0?'管理者のため、両社の注文を選べます。':'利用者の所属と注文元が一致しています。')+' 表示は'+rows.length+'件です。':'注文元が異なるため、ほかの取引先のデータは表示しません。'
+}
+for(const id of ['owner','person'])byId(id).onchange=checkAccess
+function route(){const a=location.hash==='#access';byId('permissions').hidden=!a;byId('shipping').hidden=a;byId(a?'accessTab':'ordersTab').setAttribute('aria-current','page');byId(a?'ordersTab':'accessTab').removeAttribute('aria-current')}
+window.addEventListener('hashchange',route);route();reset();checkAccess()
+</script></html>
