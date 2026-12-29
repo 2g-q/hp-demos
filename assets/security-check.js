@@ -48,7 +48,8 @@
       detail.textContent = (needs.length ? '「いいえ」「わからない」を選んだ項目です。' : '担当者や利用サービスが変わったときに、もう一度確認しましょう。') + '自己回答に基づく目安で、安全性を保証するものではありません。';
       const contact = document.createElement('a');
       contact.href = '#contact';
-      contact.textContent = '無料相談のご案内へ';
+      contact.dataset.topic = 'check';
+      contact.textContent = 'チェック結果について相談する';
       result.append(detail);
       if (needs.length) result.append(list);
       result.append(contact);
@@ -87,4 +88,17 @@
   window.addEventListener('pagehide', () => restart(true));
   restart(true);
   byId('panel').hidden = false;
+})();
+
+(() => {
+  const sample=document.getElementById("sample"),original=sample.textContent;
+  const cases={general:original,sheet:"取引先から調査票が届きました。回答の根拠をどこまでそろえればよいか相談したいです。",
+    privacy:"顧客の個人情報を扱う機会が増えました。メールとクラウドの管理方法を見直したいです。",
+    web:"保守会社からPHPの更新を勧められました。今の見積もりで進めてよいか相談したいです。",
+    news:"ニュースで見た情報漏えいの原因が、うちの会社にも当てはまるか知りたいです。",
+    check:"5問チェックを試しました。次に確認することを相談したいです。"};
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href="#contact"]');
+    if (link) sample.textContent = cases[link.dataset.topic] || original;
+  });
 })();

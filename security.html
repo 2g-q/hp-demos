@@ -28,41 +28,76 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://2g-q.github.io/hp-demos/security.html#webpage","url":"https://2g-q.github.io/hp-demos/security.html","name":"中小企業のセキュリティ顧問｜月額3万円から｜ミナト AI・IT コンサルティングラボ","description":"中小企業向けのセキュリティ顧問です。Webサイトや業務用メールなどを毎月点検し、優先して取り組む対策と費用がかかる作業をお伝えします。月額3万円から（税別）。ご相談は無料です。","inLanguage":"ja","isPartOf":{"@id":"https://2g-q.github.io/hp-demos/#website"},"mainEntity":{"@id":"https://2g-q.github.io/hp-demos/security.html#service"}},{"@type":"Service","@id":"https://2g-q.github.io/hp-demos/security.html#service","name":"中小企業のセキュリティ顧問","url":"https://2g-q.github.io/hp-demos/security.html","description":"中小企業向けのセキュリティ顧問です。Webサイトや業務用メールなどを毎月点検し、優先して取り組む対策と費用がかかる作業をお伝えします。月額3万円から（税別）。ご相談は無料です。","provider":{"@id":"https://2g-q.github.io/hp-demos/#organization"}}]}</script>
 <link href="./minato-mark.svg?v=b1-graphite" rel="icon" type="image/svg+xml"/>
 
-<link href="./assets/light-base.css?v=clean1228" rel="stylesheet"/><link href="./assets/light-interior.css?v=clean1228" rel="stylesheet"/></head>
+<link href="./assets/light-base.css?v=clean1228" rel="stylesheet"/><link href="./assets/light-interior.css?v=clean1228" rel="stylesheet"/>
+<style>
+#top h1{font-size:clamp(33px,4.25vw,67px);line-height:1.32}
+#top h1 span{display:block}
+#top .eyebrow{font-size:15px;letter-spacing:.07em;margin:0 auto 23px;font-weight:600}
+#top p{max-width:40em}
+#top .btn{font-size:16px}
+#top .sub{display:inline-block;margin:0 18px;text-underline-offset:5px;text-decoration:underline;font-size:15px}
+#topics details{border-top:1px solid #cbd1db;padding:21px 0}
+#topics summary{cursor:pointer;font-size:clamp(18px,2vw,23px);font-weight:500;display:flex;gap:14px;justify-content:space-between;align-items:center}
+#topics summary::-webkit-details-marker{display:none}
+#topics summary::after{content:"＋";font-weight:300;font-size:22px}
+#topics details[open] summary::after{content:"−"}
+#topics details p{max-width:43em;margin:15px 0 10px}
+#topics details a{display:inline-block;font-size:15px;margin-block:4px}#topics a,#result a{color:#174d84;text-decoration:underline;text-underline-offset:5px}
+#topics h2{margin-bottom:32px}
+#report .ad-over{font-size:14px;color:#566274}
+#contact .example{max-width:36em;margin:25px auto;padding:20px 22px;border-block:1px solid #cdd4db;text-align:left}
+#contact .example p{color:#20262b;margin:0;line-height:1.75}
+#contact .note{font-size:14px;max-width:44em;margin:16px auto}
+#contact{padding-inline:var(--edge)}
+
+@media(max-width:560px){#top p span{display:inline}#top .sub{display:block;margin:20px auto}#top h1{font-size:clamp(25px,7.3vw,36px)}#top .eyebrow{font-size:13px}#top p{font-size:16px}}
+</style>
+</head>
 <body class="buyer-home minato-frame minato-main security-page">
 <header class="unified-header"><a href="./index.html"><img alt="ミナト AI・IT コンサルティングラボ" height="44" src="./assets/minato-e.svg?v=3" width="150"/></a><nav aria-label="メインナビゲーション" id="nav"><a aria-current="location" href="./index.html#services">サービス</a><a href="./cw.html">制作例</a><a href="./cases.html">支援事例</a><a href="./pricing.html">料金</a><a href="#contact">相談する</a></nav><button aria-controls="nav" aria-expanded="false" aria-label="メニュー" id="toggle" type="button"><i></i><i></i></button></header>
 
 <main>
-<section class="intro inner-title" id="top"><h1>セキュリティ顧問</h1><p>情報漏えいや業務停止に備え、権限と復旧手順を点検します。</p></section>
-<nav aria-label="セキュリティ顧問のご案内" class="ad-nav ad-wrap"><a href="#topics">点検内容</a><a href="#report">月報の見本</a><a href="#plans">料金プラン</a><a href="#check">無料の5問チェック</a><a href="#questions">よくあるご質問</a></nav>
-<section aria-labelledby="topics-heading" class="ad-wrap ad-section" id="topics">
-<h2 id="topics-heading">毎月の点検でわかること</h2>
-<p class="ad-introtext">契約で決めた範囲で、設定や作業記録を確認します。影響の大きいものから、対策と担当者、確認期限を月報にまとめます。</p>
-<p style="margin:16px 0 24px;text-decoration:underline;text-underline-offset:5px"><a href="./cw-samples/operations.html#access" rel="noopener" target="_blank">取引先ごとの閲覧範囲を試す ↗</a></p>
-<dl class="ad-list">
-<div><dt>Webサイトの更新</dt><dd>更新が必要か、仕事に影響の少ない時間帯はいつかを調べます。</dd></div>
-<div><dt>バックアップ</dt><dd>注文データの保存記録と、復元テストの実施状況を確認します。</dd></div>
-<div><dt>委託先のアカウント</dt><dd>委託した業務に必要な権限だけを付けているか確認します。</dd></div>
-<div><dt>生成AIの利用</dt><dd>顧客のメールなど、入力を避けるべき情報を利用規約と社内ルールから整理します。</dd></div>
-</dl>
-<p class="security-note"><a href="https://www.ipa.go.jp/security/10threats/10threats2026.html" rel="noopener" target="_blank">IPA「情報セキュリティ10大脅威 2026」</a>の組織向け上位4項目をもとにした点検例です。どこまで点検するかは、ご契約前にご相談のうえ決めます。</p>
+
+<section class="intro inner-title" id="top">
+<p class="eyebrow">中小企業のためのセキュリティ顧問</p>
+<h1><span>セキュリティのこと、</span><span>誰に聞けばいい？</span></h1>
+<p><span>取引先への回答や、対策にいくらかけるかで迷ったら。</span>
+<span>ミナトが毎月、御社の状況を確かめ、何を優先すべきかお伝えします。</span></p>
+<a class="btn" data-topic="general" href="#contact">無料で相談する</a><a class="sub" href="#plans">月額3万円からの料金を見る</a></section>
+
+
+<section class="ad-wrap ad-section" id="topics">
+<h2>こんなときに、ご相談ください。</h2>
+<details open=""><summary>取引先から調査票が届いた。どう答えればいい？</summary>
+<p>たとえば「バックアップから復元できますか」という質問。データを保存した記録と、実際に復元を試した記録を分けて確認します。分からない項目は、誰に何を聞けばよいかを整理します。</p>
+<a href="#spot">単発の料金を見る</a>　<a data-topic="sheet" href="#contact">調査票について相談する</a></details>
+<details><summary>個人情報を扱う仕事が増えた。今の管理で大丈夫？</summary>
+<p>顧客情報を受け取ってから、保管し、社外に渡すまでの流れを伺います。業務用メールやクラウドのうち、どこから点検するかを一緒に決めます。</p>
+<a data-topic="privacy" href="#contact">個人情報の管理について相談する</a></details>
+<details><summary>保守会社からPHPの更新を勧められた。今やるべき？</summary>
+<p>使っているバージョンやサポート期限、更新で影響を受ける機能を確認します。保守会社に聞くことと、社内で決めることを分けてお伝えします。更新作業は別途お見積もりします。</p>
+<a data-topic="web" href="#contact">更新の判断について相談する</a></details>
+<details><summary>最近の情報漏えいのニュース、うちにも関係ある？</summary>
+<p>ご契約の対象サービスについて、提供元の発表と御社の利用状況を照らし合わせます。御社への影響と、対応の優先順位をお伝えします。</p>
+<a data-topic="news" href="#contact">気になるニュースについて相談する</a></details>
+<p class="security-note">初回のご相談は無料です。資料や設定の確認、回答案の作成はご契約後に行います。</p>
 </section>
-<details class="extra"><summary><h2>月報の見本</h2></summary><section aria-labelledby="report-title" class="ad-report ad-wrap" id="report">
-<p class="ad-over">架空の通販会社の例</p>
-<h2 id="report-title">今月は通販サイトの更新が最優先です</h2>
+<section aria-labelledby="report-title" class="ad-report ad-wrap" id="report">
+<p class="ad-over">月報の見本　／　架空の通販会社の例</p>
+<h2 id="report-title">今月決めるのは、サイトを更新する日です。</h2>
 <p>「点検と改善」プラン（月額5万円・税別）で、通販サイトと業務用メールを点検しました。</p>
 <dl class="ad-list">
-<div><dt>要対応</dt><dd>注文が少ない時間にサイトの更新を。保守会社への依頼内容をまとめます。更新作業は別料金です。</dd></div>
+<div><dt>要対応</dt><dd>注文の少ない時間帯をお選びください。保守会社に伝える内容はミナトがまとめます。更新作業の費用は別途かかります。</dd></div>
 <div><dt>対応済み</dt><dd>引き継ぎと承認を確認し、退職者のメール管理者権限を外しました。月額内の設定変更1件です。</dd></div>
-<div><dt>次回の点検</dt><dd>注文データの復元テストの記録と、テスト環境の有無を確認します。</dd></div>
+<div><dt>次回の点検</dt><dd>次の点検で更新の完了を確認します。注文データの復元テストについても、記録が残っているか確認します。</dd></div>
 </dl>
 <a href="./Minato-Services.pdf#page=3" rel="noopener" target="_blank">月報の見本を資料で見る（PDF）</a>
-</section></details>
+</section>
 <section aria-labelledby="plans-heading" class="sec" id="plans">
 <div class="container">
 <div class="sec-head">
 <h2 id="plans-heading">セキュリティ顧問の料金</h2>
-<p class="lead">メールと通販サイトなら2サービスです。どのプランでも毎月、点検結果と対策をご報告します。</p>
+<p class="lead">専任の担当者を雇わずに、相談と点検を任せたい方へ。業務用メールと通販サイトなら月額5万円（税別）です。</p>
 </div>
 <div class="grid3 sec-body">
 <article class="card plan"><h3 class="plan-name">点検とご相談</h3><p class="price-num">30,000円</p><span class="caption muted-caption price-cap">税別・月額</span><p class="desc">1サービスを月1回点検。設定変更は含みません。</p></article>
@@ -70,13 +105,10 @@
 <article class="card plan"><h3 class="plan-name">管理と担当者間の調整</h3><p class="price-num">100,000円〜</p><span class="caption muted-caption price-cap">税別・月額</span><p class="desc">最大3サービスを月2回点検。承認済みの軽微な設定変更は月2件まで。台帳の更新と担当者間の調整も含みます。</p></article>
 </div>
 <p class="security-note">設定変更は、影響をご説明し、承認をいただいてから行います。</p>
-<details class="extra"><summary><h2>プランの差額を試算する</h2></summary><div class="ad-cost" id="cost">
-<h3>差額を人件費に換算</h3>
-<p>月額3万円と5万円のプランの差額を、社内の作業時間に換算できます。</p>
-<div class="ad-calc"><label for="hourly">1時間あたりの人件費（円）<input autocomplete="off" id="hourly" inputmode="numeric" min="1" step="1" type="number" value="4000"/></label><output aria-live="polite" for="hourly" id="equiv">差額の2万円は、月5時間分の人件費に相当します。</output></div>
-<p class="security-note">比較の目安です。実際の削減時間とは異なります。入力内容は送信しません。</p>
-</div></details>
-<div class="security-standalone" id="spot">
+
+<div class="security-standalone"><h3>翌月は何をしてもらえる？</h3>
+<p>たとえば、今月は退職者のアカウントを整理。翌月は新しい委託先に渡した権限と、前月に依頼した更新の結果を確認します。確認が済んだことと、まだ判断が必要なことを月報に残します。</p>
+<p style="margin-top:12px">一度の点検で解決する場合は、単発でご依頼いただけます。</p></div><div class="security-standalone" id="spot">
 <h3>一度だけのご依頼</h3>
 <dl>
 <div><dt>社内ITの点検</dt><dd>1サービスは30,000円、2サービスは50,000円です。3サービスの点検に軽微な改善1件を加える場合は100,000円からです。</dd></div>
@@ -88,7 +120,6 @@
 </section>
 <details class="extra"><summary><h2 id="advisor-title">点検に必要な情報と担当者</h2></summary><section aria-labelledby="advisor-title" class="ad-wrap ad-section" id="advisor">
 <p class="ad-introtext">担当はAI・IT・クラウドの実務経験が10年以上の辻です。</p><p class="ad-introtext">点検には画面共有か、必要な権限だけを付けた専用アカウントを使います。</p>
-
 <a href="./cases.html">ミナトのIT支援事例を見る</a>
 </section></details>
 <section aria-labelledby="check-heading" class="sec" id="check">
@@ -136,23 +167,23 @@
 </div>
 </div>
 </section>
+
 <section aria-labelledby="contact-heading" class="minato-contact" id="contact">
-<h2 id="contact-heading">無料相談</h2>
-<p>点検範囲と費用をご案内します。点検や資料の確認はご契約後に行います。</p>
+<h2 id="contact-heading">まずは、気になることを一つ。</h2>
+<p>無料相談では、どこまで確認すればよいか、費用はいくらかをご案内します。</p>
+<div class="example"><p id="sample">セキュリティ対策を誰に任せるか決まっていません。何から始めればよいですか？</p></div>
 <div class="minato-actions">
 <a href="mailto:minato.ai.lab@gmail.com">メールで相談</a>
 <a href="https://www.chatwork.com/r2g128" rel="noopener noreferrer" target="_blank">Chatworkで相談</a>
 </div>
-
-<p class="security-contact-note">初回のご連絡にはパスワードや顧客情報、調査票の原本を添付しないでください。</p>
+<p class="note">上の文はご相談の一例です。初回はパスワードや個人情報、調査票の原本は不要です。<br/>担当はAI・IT・クラウドの実務経験が10年以上の辻です。</p>
 </section>
 </main>
 <footer class="wrap">
 <div><b>ミナト AI・IT コンサルティングラボ</b></div>
 <nav aria-label="関連ページ"><a href="./index.html#services">サービス</a><a href="./cw.html">制作例</a><a href="./cases.html">支援事例</a><a href="./pricing.html">料金</a><a href="./privacy-policy.html">プライバシーポリシー</a></nav>
 </footer>
-<script src="./assets/security-check.js"></script>
-<script src="./assets/advisor.js"></script>
+<script src="./assets/security-check.js?v=advisor1229"></script>
 <script defer="" src="./minato-chat.js?v=contact-1228"></script>
 <script src="./assets/light-nav.js"></script></body>
 </html>
